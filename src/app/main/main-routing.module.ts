@@ -1,0 +1,33 @@
+import { RouterModule, Routes } from '@angular/router';
+import { NgModule } from '@angular/core';
+import { MainComponent } from './main.component';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: MainComponent,
+    children: [
+      {
+        path: '',
+        loadChildren: () =>
+          import('./pages/external-module/external.module').then(
+            (m) => m.ExternalPageModule
+          ),
+      },
+      {
+        path: 'administracion',
+        loadChildren: () =>
+          import('./pages/admin-module/admin.module').then(
+            (m) => m.AdminPageModule
+          ),
+      },
+      { path: '', pathMatch: 'full', redirectTo: 'login' },
+    ],
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+})
+export class MainRoutingModule {}

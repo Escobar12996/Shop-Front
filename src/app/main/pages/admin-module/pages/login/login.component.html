@@ -1,0 +1,39 @@
+<div class="flex h-screen">
+  <div
+    class="m-auto border-2 bg-gray-50 rounded p-5 xl:w-1/4 lg:w-2/5 sm:w-1/2 w-full"
+  >
+    <div class="mb-5">
+      <h1 class="text-3xl text-center font-bold">Administración</h1>
+    </div>
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div>
+        <label class="block mb-2 text-black" for="email">Email</label>
+        <input
+          formControlName="email"
+          title="email"
+          class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+          type="text"
+          name="email"
+        />
+      </div>
+      <div>
+        <label class="block mb-2 text-black" for="password">Contraseña</label>
+        <input
+          formControlName="password"
+          title="password"
+          class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+          type="password"
+          name="password"
+        />
+      </div>
+      <div>
+        <button
+          class="w-full bg-indigo-400 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded"
+          type="submit"
+        >
+          Login
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
