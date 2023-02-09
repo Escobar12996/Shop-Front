@@ -1,7 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-
 
 interface LoginProfile {
   token: string;
@@ -20,20 +19,20 @@ interface InitLogin {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class LoginServices {
-
+export class LoginServices{
   private profile: LoginProfile | undefined;
-  private apiUrl: string = "http://localhost:8000";
+  private apiUrl: string = 'http://localhost:8000';
 
   constructor(private http: HttpClient) {
-    if (localStorage.getItem('profile') !== null) {
-      this.profile = JSON.parse("" + localStorage.getItem('profile'));
-    }
+      this.profile = JSON.parse('' + localStorage.getItem('profile'));
   }
 
   getProfile() {
+    if (this.profile){
+      this.profile = JSON.parse('' + localStorage.getItem('profile'));
+    }
     return this.profile;
   }
 
@@ -41,14 +40,31 @@ export class LoginServices {
     const url = `${this.apiUrl}/api/login`;
 
     let headers = new HttpHeaders({
-      Accept: 'application/json', //////////editaaaaaaaaaaaaaaaaaaaaaaaaaaaaarrr
+      Accept: 'application/json',
       'Content-Type': 'application/json',
     });
 
-    return this.http.post(url, user, {headers: headers}).pipe(
-      tap(res => {
+    return this.http.post(url, user, { headers: headers }).pipe(
+      tap((res) => {
         localStorage.setItem('profile', JSON.stringify(res));
-        this.profile = JSON.parse("" + localStorage.getItem('profile'));
+        this.profile = JSON.parse('' + localStorage.getItem('profile'));
+      })
+    );
+  }
+
+  public getUser(): Observable<any> {
+    const url = `${this.apiUrl}/api/user`;
+
+    let headers = new HttpHeaders({
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + this.profile?.token,
+    });
+    return this.http.get(url, { headers: headers }).pipe(
+      tap((res) => {
+        localStorage.setItem('profile', JSON.stringify(res));
+        this.profile = JSON.parse('' + localStorage.getItem('profile'));
+        console.log("res")
       })
     );
   }

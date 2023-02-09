@@ -1,6 +1,7 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { MainComponent } from './main.component';
+import { UserGuard } from '../services/guards/user.guard';
 
 const routes: Routes = [
   {
@@ -19,7 +20,7 @@ const routes: Routes = [
         loadChildren: () =>
           import('./pages/admin-module/admin.module').then(
             (m) => m.AdminPageModule
-          ),
+          ), canActivate: [UserGuard]
       },
       { path: '', pathMatch: 'full', redirectTo: 'login' },
     ],
