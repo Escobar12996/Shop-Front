@@ -21,16 +21,16 @@ interface InitLogin {
 @Injectable({
   providedIn: 'root',
 })
-export class LoginServices{
+export class LoginServices {
   private profile: LoginProfile | undefined;
   private apiUrl: string = 'http://localhost:8000';
 
   constructor(private http: HttpClient) {
-      this.profile = JSON.parse('' + localStorage.getItem('profile'));
+    this.profile = JSON.parse('' + localStorage.getItem('profile'));
   }
 
   getProfile() {
-    if (this.profile){
+    if (this.profile) {
       this.profile = JSON.parse('' + localStorage.getItem('profile'));
     }
     return this.profile;
@@ -54,19 +54,23 @@ export class LoginServices{
 
   public getUser(): Observable<any> {
     const url = `${this.apiUrl}/api/user`;
-
+    const user = JSON.parse('' + localStorage.getItem('profile'));
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + this.profile?.token,
+      Authorization: 'Bearer ' + user?.token,
     });
-    return this.http.get(url, { headers: headers }).pipe(
-      tap((res) => {
-        localStorage.setItem('profile', JSON.stringify(res));
-        this.profile = JSON.parse('' + localStorage.getItem('profile'));
-        console.log("res")
-      })
-    );
+    return this.http
+      .get(url, { headers: headers })
+      .pipe(
+        tap((res: any) => {
+          this.profile = JSON.parse('' + localStorage.getItem('profile'));
+          if (this.profile) {
+            this.profile.user = res;
+            localStorage.setItem('profile', JSON.stringify(this.profile));
+          }
+        })
+      );
   }
 
   removeProfile() {

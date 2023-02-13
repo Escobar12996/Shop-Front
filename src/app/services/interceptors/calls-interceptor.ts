@@ -20,24 +20,6 @@ export class CallsInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<any>> {
     let clonedRequest = req;
 
-    /*if (req.url.endsWith('/oauth/token')) {
-      let headers = new HttpHeaders({
-        Authorization: 'Basic YW5ndWxhcmFwcDoxMjM0NQ==', //////////editaaaaaaaaaaaaaaaaaaaaaaaaaaaaarrr
-        'Content-Type': 'application/x-www-form-urlencoded',
-      });
-
-      clonedRequest = req.clone({ headers: headers });
-    } else {
-      if (this.allService.loginService.getProfile()?.access_token) {
-        let headers = new HttpHeaders({
-          Authorization:
-            'Bearer ' + this.allService.loginService.getProfile()?.access_token,
-        });
-
-        clonedRequest = req.clone({ headers: headers });
-      }
-    }*/
-
     return next.handle(clonedRequest).pipe(
       catchError((err) => {
         if (err.status == 401) {

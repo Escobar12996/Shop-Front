@@ -27,7 +27,7 @@ export class LoginComponent implements OnInit {
     this.allServices.loginService
       .login({email: ""+this.loginForm.controls.email.value, password: ""+this.loginForm.controls.password.value})
       .subscribe((response) => {
-        console.log(response);
+        this.allServices.router.navigateByUrl('/administracion/dashboard')
       });
   }
 }

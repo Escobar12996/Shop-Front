@@ -20,7 +20,7 @@ const routes: Routes = [
         loadChildren: () =>
           import('./pages/admin-module/admin.module').then(
             (m) => m.AdminPageModule
-          ), canActivate: [UserGuard]
+          )
       },
       { path: '', pathMatch: 'full', redirectTo: 'login' },
     ],

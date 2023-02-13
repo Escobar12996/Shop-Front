@@ -4,16 +4,17 @@ import { AdminComponent } from './admin.component';
 import { LoginComponent } from './pages/login/login.component';
 import { CategoryComponent } from './pages/category/category.component';
 import { ProductComponent } from './pages/products/product.component';
+import { UserGuard } from 'src/app/services/guards/user.guard';
 
 const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
     children: [
-      { path: 'login', component: LoginComponent },
-      { path: 'category', component: CategoryComponent },
-      { path: 'dashboard', component: CategoryComponent },
-      { path: 'product', component: ProductComponent },
+      { path: 'login', component: LoginComponent, canActivate: [UserGuard] },
+      { path: 'category', component: CategoryComponent, canActivate: [UserGuard] },
+      { path: 'dashboard', component: CategoryComponent, canActivate: [UserGuard] },
+      { path: 'product', component: ProductComponent, canActivate: [UserGuard] },
       { path: '**', pathMatch: 'full', redirectTo: '/home' }
     ],
   },
