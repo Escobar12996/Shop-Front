@@ -24,7 +24,7 @@ export class CallsInterceptor implements HttpInterceptor {
       catchError((err) => {
         if (err.status == 401) {
           this.allService.loginService.removeProfile();
-          this.allService.router.navigateByUrl('/administracion/login?logout');
+          this.allService.router.navigateByUrl('/administration/login?logout');
         }
 
         if (err.status == 0) {

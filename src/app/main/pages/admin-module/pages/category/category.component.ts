@@ -35,7 +35,7 @@ export class CategoryComponent implements OnInit {
       return;
     }
 
-    const url = `http://localhost:8000/api/administracion/newCategory`;
+    const url = `http://localhost:8000/api/administration/newCategory`;
 
     let headers = new HttpHeaders({
       Accept: 'application/json',

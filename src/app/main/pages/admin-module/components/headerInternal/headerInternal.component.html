@@ -1,10 +1,11 @@
 <div class="">
   <nav class="w-full flex flex-wrap px-4 bg-gray-600 h-14 justify-between">
     <div class="h-full flex items-center">
-      <span class="material-icons text-white"> menu </span>
+      <span class="material-icons text-white" [routerLink]="['/administration/category']"> CATEGORIAS </span>
+      <span class="material-icons text-white" [routerLink]="['/administration/product']"> PRODUCTOS </span>
     </div>
     <div class="h-full flex items-center">
-      <h1 class="text-2xl font-bold m-0 text-white">Board</h1>
+      <h1 class="text-2xl font-bold m-0 text-white">SHOP-FRONT</h1>
     </div>
     <div class="h-full flex items-center">
       <div class="ml-3 relative">
@@ -22,8 +23,8 @@
               focus:ring-offset-gray-800
               focus:ring-white
             "
-            (mouseenter)="userMenu(true)"
-            (click)="userMenu(!userMenuProfile)"
+            (mouseenter)="null"
+            (click)="null"
           >
             <span class="sr-only">Menu del usuario</span>
             <img
@@ -47,12 +48,12 @@
             ring-1 ring-black ring-opacity-5
             focus:outline-none
           "
-          *ngIf="userMenuProfile"
-          (mouseleave)="userMenu(false)"
+          *ngIf="true"
+          (mouseleave)="null"
         >
           <!-- activo: "bg-gray-100", Not Active: "" -->
           <a class="block px-4 py-2 text-sm text-gray-700">Perfil</a>
-          <a class="block px-4 py-2 text-sm text-gray-700  cursor-pointer hover:bg-gray-100 " (click)="closeSesion()">Cerrar Sesion</a>
+          <a class="block px-4 py-2 text-sm text-gray-700  cursor-pointer hover:bg-gray-100 " (click)="null">Cerrar Sesion</a>
         </div>
       </div>
     </div>

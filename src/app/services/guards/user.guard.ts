@@ -27,11 +27,11 @@ export class UserGuard implements CanActivate {
       user = await lastValueFrom(user$);
     }
 
-    if (!user && state.url.includes('administracion') && !state.url.includes('/login')) {
-      this.allServices.router.navigateByUrl('/administracion/login');
+    if (!user && state.url.includes('administration') && !state.url.includes('/login')) {
+      this.allServices.router.navigateByUrl('/administration/login');
       return false;
-    } else if (user && state.url.includes('/administracion/login')) {
-      this.allServices.router.navigateByUrl('/administracion/dashboard');
+    } else if (user && state.url.includes('/administration/login')) {
+      this.allServices.router.navigateByUrl('/administration/dashboard');
       return false;
     }
 

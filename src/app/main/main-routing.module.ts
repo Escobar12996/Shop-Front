@@ -16,13 +16,13 @@ const routes: Routes = [
           ),
       },
       {
-        path: 'administracion',
+        path: 'administration',
         loadChildren: () =>
           import('./pages/admin-module/admin.module').then(
             (m) => m.AdminPageModule
           )
       },
-      { path: '', pathMatch: 'full', redirectTo: 'login' },
+      { path: '', pathMatch: 'full', redirectTo: '/home' },
     ],
   },
 ];
