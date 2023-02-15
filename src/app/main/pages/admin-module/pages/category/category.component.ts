@@ -11,16 +11,27 @@ import { AllServices } from 'src/app/services/allServices.service';
 export class CategoryComponent implements OnInit {
   loginForm = new FormGroup({
     name: new FormControl(null, [Validators.required]),
-    imageControl: new FormControl(null, [Validators.required]),
     description: new FormControl(null, [Validators.required]),
-    category_id: new FormControl(null, ),
+    category_id: new FormControl(null),
+    imageControl: new FormControl(null),
   });
 
   private categoryFile: any = null;
+  public categories: any = [];
 
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    const url = `http://127.0.0.1:8000/api/administration/getCategories/alta`;
+    let headers = new HttpHeaders({
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    });
+    this.http.get(url, { headers: headers }).subscribe((response: any) => {
+      console.log(response);
+      this.categories = [{ id: null, name: 'Vacio' }, ...response];
+    });
+  }
 
   fileChange(event: any) {
     let fileList: FileList = event.target.files;
@@ -39,19 +50,23 @@ export class CategoryComponent implements OnInit {
 
     let headers = new HttpHeaders({
       Accept: 'application/json',
-     // 'Content-Type': 'multipart/form-data',
       Authorization:
         'Bearer' + this.alservices.loginService.getProfile()?.token,
     });
 
     let formData: FormData = new FormData();
-    formData.append('name', 'hola' + this.loginForm.controls.name.value);
-    formData.append('image', this.categoryFile);
+    formData.append('name', '' + this.loginForm.controls.name.value);
+    if (this.categoryFile) {
+      formData.append('image', this.categoryFile);
+    }
+    if (this.loginForm.controls.category_id.value !== null) {
+      formData.append('category_id', '' + this.loginForm.controls.category_id.value);
+    }
+
     formData.append(
       'description',
       '' + this.loginForm.controls.description.value
     );
-
 
     this.http
       .post(url, formData, { headers: headers })
