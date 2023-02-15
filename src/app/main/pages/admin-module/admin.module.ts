@@ -8,12 +8,12 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { CategoryComponent } from './pages/category/category.component';
 import { ProductComponent } from './pages/products/product.component';
 import { ComponentsInternalModule } from './components/componentsInternal.module';
+import { CategoryModule } from './pages/category/category.module';
 
 @NgModule({
   declarations: [
     AdminComponent,
     LoginComponent,
-    CategoryComponent,
     ProductComponent,
   ],
   imports: [
@@ -21,7 +21,8 @@ import { ComponentsInternalModule } from './components/componentsInternal.module
     CommonModule,
     AdminRoutingModule,
     ReactiveFormsModule,
-    ComponentsInternalModule
+    ComponentsInternalModule,
+    CategoryModule
   ],
   providers: [],
 })

@@ -5,13 +5,17 @@ import localeEs from '@angular/common/locales/es';
 import { ExternalRoutingModule } from './external-routing.module';
 import { RouterModule } from '@angular/router';
 import { ExternalComponent } from './external.component';
-import { HomeComponent } from './pages/login/home.component';
+import { HomeComponent } from './pages/home/home.component';
+import { CategoryComponent } from './pages/category/category.component';
+import { ProductComponent } from './pages/product/product.component';
 
 
 @NgModule({
   declarations: [
     ExternalComponent,
-    HomeComponent
+    HomeComponent,
+    CategoryComponent,
+    ProductComponent
   ],
   imports: [
     RouterModule,

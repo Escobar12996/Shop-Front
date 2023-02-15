@@ -1,1 +1,66 @@
-product
+<div
+  class="m-auto border-2 bg-gray-50 rounded w-full"
+>
+  <div class="mb-5">
+    <h1 class="text-3xl text-center font-bold">Administración</h1>
+  </div>
+  <form [formGroup]="loginForm" (ngSubmit)="sendCategory()">
+    <div>
+      <label class="block mb-2 text-black" for="email">Nombre</label>
+      <input
+        formControlName="name"
+        title="name"
+        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+        type="text"
+        name="name"
+      />
+    </div>
+
+    <div>
+      <label class="block mb-2 text-black" for="email">Description</label>
+      <input
+        formControlName="description"
+        title="description"
+        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+        type="text"
+        name="description"
+      />
+    </div>
+
+    <div>
+      <label class="block mb-2 text-black" for="email">Category_id</label>
+      <select
+        formControlName="category_id"
+        title="category_id"
+        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+        name="category_id"
+      >
+        <option [value]="item.id" *ngFor="let item of categories">
+          {{ item.name }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block mb-2 text-black" for="email">imageControl</label>
+      <input
+        formControlName="imageControl"
+        (change)="fileChange($event)"
+        [multiple]="true"
+        title="imageControl"
+        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+        type="file"
+        name="imageControl"
+      />
+    </div>
+
+    <div>
+      <button
+        class="w-full bg-indigo-400 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded"
+        type="submit"
+      >
+        Login
+      </button>
+    </div>
+  </form>
+</div>

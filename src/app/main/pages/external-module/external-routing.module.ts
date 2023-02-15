@@ -1,7 +1,7 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { ExternalComponent } from './external.component';
-import { HomeComponent } from './pages/login/home.component';
+import { HomeComponent } from './pages/home/home.component';
 
 const routes: Routes = [
   {
