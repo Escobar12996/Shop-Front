@@ -8,6 +8,7 @@ import { ExternalComponent } from './external.component';
 import { HomeComponent } from './pages/home/home.component';
 import { CategoryComponent } from './pages/category/category.component';
 import { ProductComponent } from './pages/product/product.component';
+import { ComponentsExternalModule } from './components/components-external.module';
 
 
 @NgModule({
@@ -20,6 +21,7 @@ import { ProductComponent } from './pages/product/product.component';
   imports: [
     RouterModule,
     CommonModule,
+    ComponentsExternalModule,
     ExternalRoutingModule
   ],
   providers: []

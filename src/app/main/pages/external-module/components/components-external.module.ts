@@ -2,13 +2,11 @@ import { NgModule, CUSTOM_ELEMENTS_SCHEMA  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule} from '@angular/forms';
-import { FooterComponent } from './footer/footer.component';
-import { HeaderInternalComponent } from './headerInternal/headerInternal.component';
+import { HeaderExternalComponent } from './header-external/header-external.component';
 
 
 const COMPONENTS = [
-  HeaderInternalComponent,
-  FooterComponent
+HeaderExternalComponent
 ]
 
 @NgModule({
@@ -23,4 +21,4 @@ const COMPONENTS = [
 	exports: [...COMPONENTS],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class ComponentsInternalModule {}
+export class ComponentsExternalModule {}

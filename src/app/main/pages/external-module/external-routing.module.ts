@@ -2,6 +2,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { ExternalComponent } from './external.component';
 import { HomeComponent } from './pages/home/home.component';
+import { CategoryComponent } from './pages/category/category.component';
+import { ProductComponent } from './pages/product/product.component';
 
 const routes: Routes = [
   {
@@ -10,7 +12,9 @@ const routes: Routes = [
     children: [
 
       { path: 'home', component: HomeComponent },
-      { path: '', pathMatch: 'full', redirectTo: 'home' },
+      { path: 'category', component: CategoryComponent },
+      { path: 'product', component: ProductComponent },
+      { path: '', pathMatch: 'full', redirectTo: '/home' },
     ],
   },
 ];
