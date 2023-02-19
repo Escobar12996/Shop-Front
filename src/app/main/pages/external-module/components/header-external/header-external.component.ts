@@ -18,7 +18,6 @@ export class HeaderExternalComponent implements OnInit {
       'Content-Type': 'application/json',
     });
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
       this.categories = response.filter(
         (value: any) => value.category_id === null
       );
@@ -28,17 +27,27 @@ export class HeaderExternalComponent implements OnInit {
           let index = this.categories.findIndex(
             (find: any) => find.id === value.category_id
           );
-          console.log(index);
           if (this.categories[index].subcategories) {
             this.categories[index].subcategories.push(value);
           } else {
             let object = this.categories[index];
-            object = Object.assign({ subcategories: [value] }, object);
+            object = Object.assign(
+              { subcategories: [value], view: false },
+              object
+            );
             this.categories[index] = object;
           }
         }
       });
-      console.log(this.categories);
+    });
+  }
+  disableEnableViewCategory(category: any) {
+    this.categories.forEach((element: any) => {
+      if (element.id === category.id) {
+        element.view = !element.view;
+      } else {
+        element.view = false;
+      }
     });
   }
 }

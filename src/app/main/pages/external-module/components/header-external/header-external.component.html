@@ -1,10 +1,10 @@
 <header class="header">
-  <div class="w-full text-gray-700 bg-gray-300">
+  <div class="w-full text-gray-700 bg-gray-300 pb-2 md:pb-0">
     <div class="pb-2 pt-2 w-full">
       <div class="flex justify-center text-xl font-bold mb-3">
-        Esencia plata
+        Gg
       </div>
-      <nav class="flex justify-center">
+      <nav class="justify-center md:flex">
         <div class="w-auto">
           <p
             class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 hover:bg-slate-50 cursor-pointer w-auto"
@@ -18,11 +18,13 @@
               class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 hover:bg-slate-50 cursor-pointer w-auto"
               *ngIf="!category.subcategories"
               [innerText]="category.name"
+              [routerLink]="['/category', category.url]"
             ></p>
           </div>
           <div class="w-auto" *ngIf="category.subcategories">
             <p
               class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 flex hover:bg-slate-50 cursor-pointer"
+              (click)="disableEnableViewCategory(category)"
             >
               <span [innerText]="category.name"></span>
               <svg
@@ -41,9 +43,19 @@
                 ></path>
               </svg>
             </p>
-            <div class="fixed bg-gray-200 p-5 rounded-md">
+            <div class="md:fixed bg-gray-200 p-2 rounded-md" *ngIf="category.view">
               <ul>
-                <li *ngFor="let sub of category.subcategories" [innerText]="sub.name"></li>
+                <li
+                  class="hover:bg-slate-50 cursor-pointer rounded-md py-1 px-3"ç
+                  [innerText]="category.name"
+                  [routerLink]="['/category', category.url]"
+                ></li>
+                <li
+                  class="hover:bg-slate-50 cursor-pointer rounded-md py-1 px-3"
+                  *ngFor="let sub of category.subcategories"
+                  [innerText]="sub.name"
+                  [routerLink]="['/category', sub.url]"
+                ></li>
               </ul>
             </div>
           </div>
