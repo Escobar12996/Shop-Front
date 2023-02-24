@@ -1,19 +1,43 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
   selector: 'app-category-external',
   templateUrl: './category.component.html',
-  styleUrls: ['./category.component.scss']
+  styleUrls: ['./category.component.scss'],
 })
 export class CategoryComponent implements OnInit {
+  loading: boolean = false;
+  categoryUrl: string = '';
+  category: any = undefined;
 
-  categoryUrl: string = "";
-
-  constructor(private activatedRoute: ActivatedRoute) { }
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private alservices: AllServices,
+    private http: HttpClient
+  ) {}
 
   ngOnInit(): void {
-    this.categoryUrl = this.activatedRoute.snapshot.params['urlCaregory'];
+    this.categoryUrl = this.activatedRoute.snapshot.params['urlCategory'];
+    this.loadPage();
+
+    this.activatedRoute.paramMap.subscribe((params) => {
+      this.categoryUrl = '' + params.get('urlCategory');
+      this.loadPage();
+    });
   }
 
+  loadPage() {
+    const url = `http://127.0.0.1:8000/api/category/` + this.categoryUrl;
+    let headers = new HttpHeaders({
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    });
+    this.http.get(url, { headers: headers }).subscribe((response: any) => {
+      this.loading = true;
+      this.category = response;
+    });
+  }
 }

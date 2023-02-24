@@ -12,7 +12,7 @@ const routes: Routes = [
     children: [
 
       { path: 'home', component: HomeComponent },
-      { path: 'category/:urlCaregory', component: CategoryComponent },
+      { path: 'category/:urlCategory', component: CategoryComponent },
       { path: 'product/:urlProduct', component: ProductComponent },
       { path: '', pathMatch: 'full', redirectTo: '/home' },
     ],

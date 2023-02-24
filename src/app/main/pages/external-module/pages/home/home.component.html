@@ -1,13 +1,17 @@
 <div class="text-center mt-4 mb-10">
-  <h1 class="text-4xl font-bold text-gray-500">
-    Nuevos Productos
-  </h1>
-  <hr class="bg-black"/>
+  <h1 class="text-4xl font-bold text-gray-500">Nuevos Productos</h1>
+  <hr class="bg-black" />
 </div>
 
 <div class="container m-auto">
   <div class="flex flex-wrap">
-      <div class="w-1/2 lg:w-1/3  xl:w-1/4 p-2" *ngFor="let product of newProducts">
+    <ng-container *ngFor="let product of newProducts">
+      <app-card-product
+        class="w-1/2 lg:w-1/3 xl:w-1/4 p-2"
+        [product]="product"
+      ></app-card-product>
+    </ng-container>
+    <!-- <div class="w-1/2 lg:w-1/3  xl:w-1/4 p-2" *ngFor="let product of newProducts">
         <div class="card border-0 p-10 bg-gray-100" style="min-width: 100px">
 
           ?php $v = 1; ?º
@@ -36,35 +40,36 @@
             </p>
           </div>
         </div>
-      </div>
+      </div>-->
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
 
 <div class="flex justify-center">
   <div class="m-2">
     <div class="h-4 w-4 rounded-full wave-ball"></div>
   </div>
   <div class="m-2">
-    <div class="h-4 w-4 rounded-full wave-ball" style="animation-delay: 0.1s;"></div>
+    <div
+      class="h-4 w-4 rounded-full wave-ball"
+      style="animation-delay: 0.1s"
+    ></div>
   </div>
   <div class="m-2">
-    <div class="h-4 w-4 rounded-full wave-ball" style="animation-delay: 0.2s;"></div>
+    <div
+      class="h-4 w-4 rounded-full wave-ball"
+      style="animation-delay: 0.2s"
+    ></div>
   </div>
   <div class="m-2">
-    <div class="h-4 w-4 rounded-full wave-ball" style="animation-delay: 0.3s;"></div>
+    <div
+      class="h-4 w-4 rounded-full wave-ball"
+      style="animation-delay: 0.3s"
+    ></div>
   </div>
   <div class="m-2">
-    <div class="h-4 w-4 rounded-full wave-ball" style="animation-delay: 0.4s;"></div>
+    <div
+      class="h-4 w-4 rounded-full wave-ball"
+      style="animation-delay: 0.4s"
+    ></div>
   </div>
 </div>

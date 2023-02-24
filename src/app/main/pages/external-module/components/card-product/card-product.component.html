@@ -1,0 +1,19 @@
+<div
+  class="card border-0 p-10 bg-gray-100 h-full cursor-pointer"
+  style="min-width: 100px"
+  [routerLink]="['/product', product.url]"
+>
+  <img
+    style="margin-left: auto; margin-right: auto; max-width: 255px"
+    class="max-h-48"
+    [src]="image"
+  />
+  <div class="card-body">
+    <p
+      style="font-size: 15px; font-weight: bold"
+      class="text-center text-secondary mb-0 text-dark"
+    >
+      {{ product.name }}
+    </p>
+  </div>
+</div>

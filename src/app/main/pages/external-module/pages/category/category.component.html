@@ -1,1 +1,25 @@
-CATEGORY {{categoryUrl}}
+<div class="text-center mt-4 mb-10" *ngIf="loading">
+  <img
+    class="img-fluid"
+    *ngIf="category.category.image"
+    [src]="'http://127.0.0.1:8000/' + category.category.image"
+  />
+
+  <h1 class="text-4xl font-bold" [innerText]="category.category.name">
+  </h1>
+  <p [innerText]="category.category.description"></p>
+  <hr class="bg-black" />
+</div>
+
+<div class="container m-auto">
+  <div class="flex flex-wrap">
+    <ng-container *ngFor="let product of category?.products">
+      <app-card-product
+        class="w-1/2 lg:w-1/3 xl:w-1/4 p-2"
+        [product]="product"
+      ></app-card-product>
+    </ng-container>
+
+
+  </div>
+</div>

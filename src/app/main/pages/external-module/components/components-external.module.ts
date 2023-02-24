@@ -3,10 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { HeaderExternalComponent } from './header-external/header-external.component';
+import { CardProductComponent } from './card-product/card-product.component';
 
 
 const COMPONENTS = [
-HeaderExternalComponent
+HeaderExternalComponent,
+CardProductComponent,
 ]
 
 @NgModule({
