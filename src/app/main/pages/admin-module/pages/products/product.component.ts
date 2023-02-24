@@ -22,7 +22,7 @@ export class ProductComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
-    const url = `http://127.0.0.1:8000/api/administration/getCategories`;
+    const url = `http://127.0.0.1:8000/api/administration/newProduct/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',

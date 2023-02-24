@@ -1,4 +1,6 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
   selector: 'app-home',
@@ -7,9 +9,20 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
-  constructor() { }
+newProducts: any = [];
+
+  constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
+    const url = `http://127.0.0.1:8000/api/newsProducts`;
+    let headers = new HttpHeaders({
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    });
+    this.http.get(url, { headers: headers }).subscribe((response: any) => {
+      console.log(response);
+      this.newProducts = response;
+    });
   }
 
 }

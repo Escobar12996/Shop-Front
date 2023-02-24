@@ -1,3 +1,56 @@
+<div class="text-center mt-4 mb-10">
+  <h1 class="text-4xl font-bold text-gray-500">
+    Nuevos Productos
+  </h1>
+  <hr class="bg-black"/>
+</div>
+
+<div class="container m-auto">
+  <div class="flex flex-wrap">
+      <div class="w-1/2 lg:w-1/3  xl:w-1/4 p-2" *ngFor="let product of newProducts">
+        <div class="card border-0 p-10 bg-gray-100" style="min-width: 100px">
+
+          ?php $v = 1; ?º
+
+          <img style="margin-left: auto; margin-right: auto" [src]="'http://127.0.0.1:8000/' + product.images[0].image">
+            foreach (pimages $image)
+
+              @if ($v==1)
+                class=" mt-2" alt=" $p->name }}"
+                title=" $p->name }}" src=" $image->image }}"
+                onmouseout="this.src=' $image->image }}';"
+
+              @elseif($v == 2)
+                onmouseover="this.src=' $image->image }}';"
+
+              @endif
+
+              ?php $v = $v + 1; ?
+
+            @endforeach
+
+
+          <div class="card-body">
+            <p style="font-size: 15px; font-weight: bold;" class="text-center text-secondary mb-0 text-dark">
+               $p->name
+            </p>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="flex justify-center">
   <div class="m-2">
     <div class="h-4 w-4 rounded-full wave-ball"></div>

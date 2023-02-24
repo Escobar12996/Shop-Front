@@ -5,7 +5,7 @@
         Gg
       </div>
       <nav class="justify-center md:flex">
-        <div class="w-auto">
+        <div class="w-auto" [routerLink]="['/home']">
           <p
             class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 hover:bg-slate-50 cursor-pointer w-auto"
           >
@@ -21,7 +21,8 @@
               [routerLink]="['/category', category.url]"
             ></p>
           </div>
-          <div class="w-auto" *ngIf="category.subcategories">
+          <div class="w-auto" *ngIf="category.subcategories" (mouseenter)="disableEnableViewCategory(category)"
+          (mouseleave)="disableEnableViewCategory(category)">
             <p
               class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 flex hover:bg-slate-50 cursor-pointer"
               (click)="disableEnableViewCategory(category)"
