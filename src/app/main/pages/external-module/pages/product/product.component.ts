@@ -10,13 +10,12 @@ import { AllServices } from 'src/app/services/allServices.service';
 })
 export class ProductComponent implements OnInit {
   loading: boolean = false;
-  imageNumber: number = 0;
   productUrl: string = '';
   product: any = undefined;
 
   constructor(
     private activatedRoute: ActivatedRoute,
-    private alservices: AllServices,
+    private allservices: AllServices,
     private http: HttpClient
   ) {}
 
@@ -31,31 +30,17 @@ export class ProductComponent implements OnInit {
   }
 
   loadPage() {
+    this.allservices.loadPageAdd();
     const url = `http://127.0.0.1:8000/api/product/` + this.productUrl;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
     });
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
+      this.allservices.loadPageDis();
       this.loading = true;
       this.product = response;
       console.log(this.product);
     });
-  }
-
-  nextPrevious(next: boolean) {
-    let number = this.imageNumber;
-    if (next) {
-      number++;
-      if (number >= this.product.images.length){
-        number = 0;
-      }
-    } else {
-      number--;
-      if (number < 0){
-        number = this.product.images.length - 1;
-      }
-    }
-    this.imageNumber = number;
   }
 }

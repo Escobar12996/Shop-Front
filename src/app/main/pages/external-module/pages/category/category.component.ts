@@ -15,7 +15,7 @@ export class CategoryComponent implements OnInit {
 
   constructor(
     private activatedRoute: ActivatedRoute,
-    private alservices: AllServices,
+    private allservices: AllServices,
     private http: HttpClient
   ) {}
 
@@ -30,12 +30,14 @@ export class CategoryComponent implements OnInit {
   }
 
   loadPage() {
+    this.allservices.loadPageAdd();
     const url = `http://127.0.0.1:8000/api/category/` + this.categoryUrl;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
     });
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
+      this.allservices.loadPageDis()
       this.loading = true;
       this.category = response;
     });

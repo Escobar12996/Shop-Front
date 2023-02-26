@@ -14,6 +14,7 @@ newProducts: any = [];
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
+    this.alservices.loadPageAdd();
     const url = `http://127.0.0.1:8000/api/newsProducts`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
@@ -22,6 +23,7 @@ newProducts: any = [];
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
       console.log(response);
       this.newProducts = response;
+      this.alservices.loadPageDis()
     });
   }
 

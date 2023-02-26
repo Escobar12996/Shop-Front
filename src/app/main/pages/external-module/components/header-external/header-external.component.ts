@@ -12,6 +12,7 @@ export class HeaderExternalComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
+    this.alservices.loadPageAdd();
     const url = `http://127.0.0.1:8000/api/getCategoriesMenu`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
@@ -39,6 +40,8 @@ export class HeaderExternalComponent implements OnInit {
           }
         }
       });
+
+      this.alservices.loadPageDis();
     });
   }
   disableEnableViewCategory(category: any) {

@@ -22,7 +22,7 @@ export class NewCategoryComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
-    const url = `http://127.0.0.1:8000/api/administration/categoryForCategory`;
+    const url = `http://127.0.0.1:8000/api/administration/newCategory/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',

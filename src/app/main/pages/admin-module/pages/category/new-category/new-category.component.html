@@ -1,8 +1,8 @@
 <div
-  class="m-auto border-2 bg-gray-50 rounded w-full"
+  class="m-auto border-2 bg-gray-50 rounded w-full p-5"
 >
   <div class="mb-5">
-    <h1 class="text-3xl text-center font-bold">Administración</h1>
+    <h1 class="text-3xl text-center font-bold">Nueva Categoria</h1>
   </div>
   <form [formGroup]="loginForm" (ngSubmit)="sendCategory()">
     <div>
@@ -17,7 +17,7 @@
     </div>
 
     <div>
-      <label class="block mb-2 text-black" for="email">Description</label>
+      <label class="block mb-2 text-black" for="email">Descriptión</label>
       <input
         formControlName="description"
         title="description"
@@ -28,7 +28,7 @@
     </div>
 
     <div>
-      <label class="block mb-2 text-black" for="email">Category_id</label>
+      <label class="block mb-2 text-black" for="email">Categoria</label>
       <select
         formControlName="category_id"
         title="category_id"
@@ -42,7 +42,7 @@
     </div>
 
     <div>
-      <label class="block mb-2 text-black" for="email">imageControl</label>
+      <label class="block mb-2 text-black" for="email">Imagen</label>
       <input
         formControlName="imageControl"
         (change)="fileChange($event)"

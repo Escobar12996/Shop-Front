@@ -1,16 +1,27 @@
 import { Injectable } from '@angular/core';
 import { LoginServices } from './login.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AllServices {
+  loadingNumber: BehaviorSubject<number> = new BehaviorSubject<number>(0);
 
   constructor(
     public loginService: LoginServices,
     public router: Router,
     public activeRoute: ActivatedRoute
-  ) {
+  ) {}
+
+  loadPageAdd() {
+    this.loadingNumber.next(this.loadingNumber.value + 1);
+  }
+
+  loadPageDis() {
+    if (this.loadingNumber.value > 0) {
+      this.loadingNumber.next(this.loadingNumber.value - 1);
+    }
   }
 }

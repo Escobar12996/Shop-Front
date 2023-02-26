@@ -1,0 +1,23 @@
+@keyframes wave {
+  0% {
+    transform: translateY(-50px);
+  }
+  50% {
+    transform: translateY(50px);
+  }
+  100% {
+    transform: translateY(-50px);
+  }
+}
+
+@keyframes color-change {
+  0% { background-color: #0099ff; }
+  25% { background-color: #00ff15; }
+  50% { background-color: #00ffd5; }
+  75% { background-color: #000000; }
+  100% { background-color: #0099ff; }
+}
+
+.wave-ball {
+  animation: wave 2s ease-in-out infinite, color-change 2s ease-in-out infinite;
+}
