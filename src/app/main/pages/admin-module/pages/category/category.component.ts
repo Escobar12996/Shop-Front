@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { AllServices } from 'src/app/services/allServices.service';
+import { NewCategoryComponent } from './new-category/new-category.component';
 
 @Component({
   selector: 'app-category',
@@ -9,7 +9,10 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./category.component.scss'],
 })
 export class CategoryComponent implements OnInit {
+
   public categories: any = [];
+  @ViewChild('appNewCategory') appNewCategory: NewCategoryComponent | undefined;
+
 
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
@@ -25,7 +28,7 @@ export class CategoryComponent implements OnInit {
     });
   }
 
-  categorySelect(id: number | undefined) {
-    console.log(id);
+  categorySelect(newCategory: boolean, id: number | undefined) {
+    this.appNewCategory?.changeMode(newCategory, id);
   }
 }

@@ -9,6 +9,8 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./new-category.component.scss'],
 })
 export class NewCategoryComponent implements OnInit {
+  private newCategory: boolean = true;
+  private categorySelect: Number | undefined;
   loginForm = new FormGroup({
     name: new FormControl(null, [Validators.required]),
     description: new FormControl(null, [Validators.required]),
@@ -60,7 +62,10 @@ export class NewCategoryComponent implements OnInit {
       formData.append('image', this.categoryFile);
     }
     if (this.loginForm.controls.category_id.value !== null) {
-      formData.append('category_id', '' + this.loginForm.controls.category_id.value);
+      formData.append(
+        'category_id',
+        '' + this.loginForm.controls.category_id.value
+      );
     }
 
     formData.append(
@@ -73,5 +78,12 @@ export class NewCategoryComponent implements OnInit {
       .subscribe((response) => {
         console.log(response);
       });
+  }
+
+  changeMode(newCategory: boolean, categoryId?: number) {
+    this.newCategory = newCategory;
+    this.categorySelect = categoryId;
+
+    console.log(this.categorySelect);
   }
 }
