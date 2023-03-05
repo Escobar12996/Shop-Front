@@ -1,6 +1,4 @@
-<div
-  class="m-auto border-2 bg-gray-50 rounded w-full p-5"
->
+<div class="m-auto border-2 bg-gray-50 rounded w-full p-5">
   <div class="mb-5">
     <h1 class="text-3xl text-center font-bold">Nueva Categoria</h1>
   </div>
@@ -14,6 +12,17 @@
         type="text"
         name="name"
       />
+    </div>
+
+    <div class="flex">
+      <input
+        formControlName="changeImageUrl"
+        title="changeImageUrl"
+        class="p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+        type="checkbox"
+        name="changeImageUrl"
+      />
+      <label class="block mb-2 text-black" for="changeImageUrl">Cambiar Url</label>
     </div>
 
     <div>
@@ -54,11 +63,20 @@
     </div>
 
     <div>
+      <button>X</button>
+      <img
+        class="img-fluid"
+        *ngIf="category?.image"
+        [src]="'http://127.0.0.1:8000/' + category.image"
+      />
+    </div>
+
+    <div>
       <button
-        class="w-full bg-indigo-400 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded"
+        class="w-full mt-4 bg-indigo-400 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded"
         type="submit"
       >
-        Login
+        Enviar
       </button>
     </div>
   </form>

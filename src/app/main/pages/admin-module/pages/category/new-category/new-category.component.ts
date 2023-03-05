@@ -9,17 +9,20 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./new-category.component.scss'],
 })
 export class NewCategoryComponent implements OnInit {
-  private newCategory: boolean = true;
-  private categorySelect: Number | undefined;
+
   loginForm = new FormGroup({
     name: new FormControl(null, [Validators.required]),
     description: new FormControl(null, [Validators.required]),
     category_id: new FormControl(null),
     imageControl: new FormControl(null),
+    changeImageUrl: new FormControl(false),
   });
 
   private categoryFile: any = null;
   public categories: any = [];
+  private newCategory: boolean = true;
+  private categorySelect: number | undefined;
+  public category: any;
 
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
@@ -48,7 +51,16 @@ export class NewCategoryComponent implements OnInit {
       return;
     }
 
-    const url = `http://localhost:8000/api/administration/newCategory`;
+    let url = null;
+
+    if (this.newCategory){
+      url = `http://localhost:8000/api/administration/newCategory`;
+    } else if (this.categorySelect && !this.newCategory){
+      url = `http://localhost:8000/api/administration/categoryEdit/${this.categorySelect}`;
+    } else {
+      return;
+    }
+
 
     let headers = new HttpHeaders({
       Accept: 'application/json',
@@ -58,6 +70,10 @@ export class NewCategoryComponent implements OnInit {
 
     let formData: FormData = new FormData();
     formData.append('name', '' + this.loginForm.controls.name.value);
+
+    if (!this.newCategory){
+      formData.append('updateUrl', this.loginForm.controls.changeImageUrl.value ? 'true': 'false');
+    }
     if (this.categoryFile) {
       formData.append('image', this.categoryFile);
     }
@@ -84,6 +100,23 @@ export class NewCategoryComponent implements OnInit {
     this.newCategory = newCategory;
     this.categorySelect = categoryId;
 
-    console.log(this.categorySelect);
+    console.log(this.newCategory)
+    console.log(this.categorySelect)
+
+    if (this.newCategory) {
+      this.loginForm.reset();
+      this.category = undefined;
+    } else if (!this.newCategory && this.categorySelect) {
+
+      const url = `http://127.0.0.1:8000/api/administration/categoryEdit/${this.categorySelect}`;
+      let headers = new HttpHeaders({
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      });
+      this.http.get(url, { headers: headers }).subscribe((response: any) => {
+        this.category = response;
+        this.loginForm.reset(response);
+      });
+    }
   }
 }
