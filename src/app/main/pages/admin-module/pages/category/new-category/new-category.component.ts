@@ -20,7 +20,7 @@ export class NewCategoryComponent implements OnInit {
 
   private categoryFile: any = null;
   public categories: any = [];
-  private newCategory: boolean = true;
+  public newCategory: boolean = true;
   private categorySelect: number | undefined;
   public category: any;
 
@@ -116,6 +116,19 @@ export class NewCategoryComponent implements OnInit {
       this.http.get(url, { headers: headers }).subscribe((response: any) => {
         this.category = response;
         this.loginForm.reset(response);
+      });
+    }
+  }
+
+  deleteImage() {
+    if (!this.newCategory && this.categorySelect) {
+      const url = `http://127.0.0.1:8000/api/administration/categoryDeleteImage/${this.categorySelect}`;
+      let headers = new HttpHeaders({
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      });
+      this.http.post(url, { headers: headers }).subscribe((response: any) => {
+        console.log(response)
       });
     }
   }

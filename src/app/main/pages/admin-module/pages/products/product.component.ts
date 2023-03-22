@@ -9,15 +9,11 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./product.component.scss'],
 })
 export class ProductComponent implements OnInit {
-  loginForm = new FormGroup({
-    name: new FormControl(null, [Validators.required]),
-    description: new FormControl(null, [Validators.required]),
-    category_id: new FormControl(null),
-    imageControl: new FormControl(null),
-  });
+  categories: any[] = [];
 
-  private categoryFile: any = null;
-  public categories: any = [];
+  formFind = new FormGroup({
+    category_id: new FormControl(""),
+  });
 
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
@@ -30,53 +26,11 @@ export class ProductComponent implements OnInit {
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
       console.log(response);
       this.categories = response;
-    });
-  }
-
-  fileChange(event: any) {
-    let fileList: FileList = event.target.files;
-    if (fileList.length > 0) {
-      this.categoryFile = fileList;
-    }
-  }
-
-  sendCategory() {
-    this.loginForm.markAllAsTouched();
-    if (this.loginForm.invalid) {
-      return;
-    }
-
-    const url = `http://localhost:8000/api/administration/newProduct`;
-
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      Authorization:
-        'Bearer' + this.alservices.loginService.getProfile()?.token,
+      this.formFind.reset({
+        category_id: this.categories[0].id,
+      })
     });
 
-    let formData: FormData = new FormData();
-    formData.append('name', '' + this.loginForm.controls.name.value);
-    if (this.categoryFile.length > 0) {
-      for (var i = 0; i < this.categoryFile.length; i++) {
-        formData.append('images[]', this.categoryFile[i]);
-      }
-    }
-    if (this.loginForm.controls.category_id.value !== null) {
-      formData.append(
-        'category_id',
-        '' + this.loginForm.controls.category_id.value
-      );
-    }
-
-    formData.append(
-      'description',
-      '' + this.loginForm.controls.description.value
-    );
-
-    this.http
-      .post(url, formData, { headers: headers })
-      .subscribe((response) => {
-        console.log(response);
-      });
+    console.log(this.categories[0].id)
   }
 }

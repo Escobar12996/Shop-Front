@@ -1,6 +1,7 @@
 <div class="m-auto border-2 bg-gray-50 rounded w-full p-5">
   <div class="mb-5">
-    <h1 class="text-3xl text-center font-bold">Nueva Categoria</h1>
+    <h1 class="text-3xl text-center font-bold" *ngIf="newCategory">Nueva Categoria</h1>
+    <h1 class="text-3xl text-center font-bold" *ngIf="!newCategory">Editar Categoria</h1>
   </div>
   <form [formGroup]="loginForm" (ngSubmit)="sendCategory()">
     <div>
@@ -63,7 +64,7 @@
     </div>
 
     <div>
-      <button>X</button>
+      <button (click)="deleteImage()">X</button>
       <img
         class="img-fluid"
         *ngIf="category?.image"
