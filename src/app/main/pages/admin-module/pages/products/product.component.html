@@ -22,6 +22,25 @@
             </option>
           </select>
         </form>
+        <div class="flex flex-wrap">
+          <div
+            *ngFor="let item of products"
+            class="w-1/2 border p-3 cursor-pointer bg-slate-50 hover:bg-slate-300"
+          >
+            <img
+              style="margin-left: auto; margin-right: auto"
+              class="max-h-48 rounded-md"
+              [src]="'http://127.0.0.1:8000/' + item.images[0].image"
+            />
+            <p class="w-full text-center" [innerText]="item.description"></p>
+          </div>
+          <div
+          *ngIf="products.length === 0"
+            class="w-full border p-1 cursor-pointer bg-green-200 hover:bg-slate-300"
+          >
+            <h1 class="w-full text-center">No hay Productos</h1>
+          </div>
+        </div>
       </div>
     </div>
   </div>
