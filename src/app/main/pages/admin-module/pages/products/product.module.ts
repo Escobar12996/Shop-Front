@@ -4,11 +4,13 @@ import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ProductComponent } from './product.component';
 import { NewProductComponent } from './new-product/new-product.component';
+import { EditProductComponent } from './edit-product/edit-product.component';
 
 @NgModule({
   declarations: [
     ProductComponent,
-    NewProductComponent
+    NewProductComponent,
+    EditProductComponent,
   ],
   imports: [
     RouterModule,

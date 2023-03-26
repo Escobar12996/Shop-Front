@@ -1,7 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AllServices } from 'src/app/services/allServices.service';
+import { EditProductComponent } from './edit-product/edit-product.component';
 
 @Component({
   selector: 'app-product',
@@ -9,8 +10,13 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./product.component.scss'],
 })
 export class ProductComponent implements OnInit {
+  @ViewChild('editProductComponent') editProductComponent:
+    | EditProductComponent
+    | undefined;
   categories: any[] = [];
   products: any[] = [];
+  newProduct: boolean = true;
+  productSelected: number = 0;
 
   formFind = new FormGroup({
     category_id: new FormControl(''),
@@ -21,8 +27,6 @@ export class ProductComponent implements OnInit {
   ngOnInit(): void {
     this.formFind.get('category_id')?.valueChanges.subscribe((value) => {
       if (value) {
-        console.log(value);
-
         const url =
           `http://127.0.0.1:8000/api/administration/products/` + value;
         let headers = new HttpHeaders({
@@ -31,7 +35,6 @@ export class ProductComponent implements OnInit {
         });
         this.http.get(url, { headers: headers }).subscribe((response: any) => {
           this.products = response;
-          console.log(response)
         });
       }
     });
@@ -48,5 +51,10 @@ export class ProductComponent implements OnInit {
         category_id: this.categories[0].id,
       });
     });
+  }
+
+  changeMode(newProduct: boolean, id: number) {
+    this.newProduct = newProduct;
+    this.productSelected = id;
   }
 }

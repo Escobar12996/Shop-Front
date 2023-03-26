@@ -4,7 +4,7 @@
       <div
         class="w-full border p-1 cursor-pointer bg-green-200 hover:bg-slate-300"
       >
-        <h1 class="w-full text-center">Crear nuevo producto</h1>
+        <h1 class="w-full text-center" (click)="changeMode(true, 0)">Crear nuevo producto</h1>
       </div>
       <div class="w-full border cursor-pointer bg-white p-5">
         <label class="block mb-2 text-center text-black text-lg" for="email"
@@ -26,6 +26,7 @@
           <div
             *ngFor="let item of products"
             class="w-1/2 border p-3 cursor-pointer bg-slate-50 hover:bg-slate-300"
+            (click)="changeMode(false, item.id)"
           >
             <img
               style="margin-left: auto; margin-right: auto"
@@ -44,5 +45,6 @@
       </div>
     </div>
   </div>
-  <app-new-product class="w-4/12"></app-new-product>
+  <app-new-product class="w-4/12" *ngIf="newProduct"></app-new-product>
+  <app-edit-product class="w-4/12" #editProductComponent *ngIf="!newProduct" [productId]="productSelected"></app-edit-product>
 </div>
