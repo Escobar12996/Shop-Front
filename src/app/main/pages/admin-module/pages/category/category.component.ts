@@ -17,7 +17,7 @@ export class CategoryComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
-    const url = `http://127.0.0.1:8000/api/administration/getCategories`;
+    const url = `http://localhost:8080/api/administration/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',

@@ -27,7 +27,7 @@ export class NewCategoryComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
-    const url = `http://127.0.0.1:8000/api/administration/newCategory/getCategories`;
+    const url = `http://localhost:8080/api/administration/newCategory/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
@@ -54,9 +54,9 @@ export class NewCategoryComponent implements OnInit {
     let url = null;
 
     if (this.newCategory){
-      url = `http://localhost:8000/api/administration/newCategory`;
+      url = `http://localhost:8080/api/administration/newCategory`;
     } else if (this.categorySelect && !this.newCategory){
-      url = `http://localhost:8000/api/administration/categoryEdit/${this.categorySelect}`;
+      url = `http://localhost:8080/api/administration/categoryEdit/${this.categorySelect}`;
     } else {
       return;
     }
@@ -108,7 +108,7 @@ export class NewCategoryComponent implements OnInit {
       this.category = undefined;
     } else if (!this.newCategory && this.categorySelect) {
 
-      const url = `http://127.0.0.1:8000/api/administration/categoryEdit/${this.categorySelect}`;
+      const url = `http://localhost:8080/api/administration/categoryEdit/${this.categorySelect}`;
       let headers = new HttpHeaders({
         Accept: 'application/json',
         'Content-Type': 'application/json',
@@ -122,7 +122,7 @@ export class NewCategoryComponent implements OnInit {
 
   deleteImage() {
     if (!this.newCategory && this.categorySelect) {
-      const url = `http://127.0.0.1:8000/api/administration/categoryDeleteImage/${this.categorySelect}`;
+      const url = `http://localhost:8080/api/administration/categoryDeleteImage/${this.categorySelect}`;
       let headers = new HttpHeaders({
         Accept: 'application/json',
         'Content-Type': 'application/json',

@@ -13,7 +13,7 @@ export class HeaderExternalComponent implements OnInit {
 
   ngOnInit(): void {
     this.alservices.loadPageAdd();
-    const url = `http://127.0.0.1:8000/api/getCategoriesMenu`;
+    const url = `http://localhost:8080/api/getCategoriesMenu`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',

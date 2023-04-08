@@ -23,7 +23,7 @@ interface InitLogin {
 })
 export class LoginServices {
   private profile: LoginProfile | undefined;
-  private apiUrl: string = 'http://localhost:8000';
+  private apiUrl: string = 'http://localhost:8080';
 
   constructor(private http: HttpClient) {
     this.profile = JSON.parse('' + localStorage.getItem('profile'));

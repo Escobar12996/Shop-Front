@@ -1,19 +1,20 @@
-# Imagen base
-FROM node:16.20.0
+# Utiliza una imagen de Node.js como base
+FROM node:18.15.0
 
-# Configurar el directorio de trabajo
+# Establece el directorio de trabajo
 WORKDIR /app
 
-# Exponer el puerto 80
+# Copia los archivos de configuración al contenedor
+COPY package.json package-lock.json ./
+
+# Instala las dependencias y Angular CLI globalmente
+RUN npm ci && npm install -g @angular/cli
+
+# Copia el resto del código de la aplicación al contenedor
+COPY . .
+
+# Expone el puerto que utiliza la aplicación
 EXPOSE 4200
 
-# Instalar dependencias de PHP
-RUN apt-get update
-
-# Copiar archivos de la aplicación
-#COPY . /app
-
-# Instalar Angular CLI
-RUN npm install -g @angular/cli
-
-#RUN npm install
+# Ejecuta la aplicación
+CMD ["npm", "start"]

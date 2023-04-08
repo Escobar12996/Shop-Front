@@ -6,10 +6,13 @@ services:
       dockerfile: Dockerfile
     ports:
       - "4200:4200"
+      - "49153:49153"  # Añade este puerto para HMR
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=Etc/UTC
     volumes:
       - .:/app
-    command: ng serve --host 0.0.0.0
+      - /app/node_modules  # Añade este volumen para mejorar el rendimiento
+    command: >
+      sh -c "npm ci && ng serve --host 0.0.0.0 --poll=2000 --hmr"

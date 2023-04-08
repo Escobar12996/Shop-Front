@@ -15,7 +15,7 @@ newProducts: any = [];
 
   ngOnInit(): void {
     this.alservices.loadPageAdd();
-    const url = `http://127.0.0.1:8000/api/newsProducts`;
+    const url = `http://localhost:8080/api/newsProducts`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
