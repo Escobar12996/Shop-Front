@@ -9,14 +9,16 @@ import { NewCategoryComponent } from './new-category/new-category.component';
   styleUrls: ['./category.component.scss'],
 })
 export class CategoryComponent implements OnInit {
-
   public categories: any = [];
   @ViewChild('appNewCategory') appNewCategory: NewCategoryComponent | undefined;
-
 
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
+    this.loadCategories();
+  }
+
+  loadCategories() {
     const url = `http://localhost:8080/api/administration/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
@@ -30,5 +32,10 @@ export class CategoryComponent implements OnInit {
 
   categorySelect(newCategory: boolean, id: number | undefined) {
     this.appNewCategory?.changeMode(newCategory, id);
+  }
+
+  onchangeNewCategory(event: any) {
+    console.log(event);
+    this.loadCategories();
   }
 }

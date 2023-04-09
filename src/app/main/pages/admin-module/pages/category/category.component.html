@@ -14,5 +14,5 @@
       <h1 class="w-full text-center" [innerText]="category.name"></h1>
     </div>
   </div>
-  <app-new-category #appNewCategory class="w-4/12"></app-new-category>
+  <app-new-category #appNewCategory class="w-4/12" (changeEmit)="onchangeNewCategory($event)" ></app-new-category>
 </div>

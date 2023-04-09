@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AllServices } from 'src/app/services/allServices.service';
 
@@ -24,19 +24,24 @@ export class NewCategoryComponent implements OnInit {
   private categorySelect: number | undefined;
   public category: any;
 
+  @Output() changeEmit: EventEmitter<any> = new EventEmitter();
+
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
-    const url = `http://localhost:8080/api/administration/newCategory/getCategories`;
+    this.loadCategories();
+  }
+
+loadCategories(){
+  const url = `http://localhost:8080/api/administration/newCategory/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
     });
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
-      this.categories = [{ id: null, name: 'Vacio' }, ...response];
+      this.categories = [{ id: undefined, name: 'Vacio' }, ...response];
     });
-  }
+}
 
   fileChange(event: any) {
     let fileList: FileList = event.target.files;
@@ -77,7 +82,8 @@ export class NewCategoryComponent implements OnInit {
     if (this.categoryFile) {
       formData.append('image', this.categoryFile);
     }
-    if (this.loginForm.controls.category_id.value !== null) {
+    if (this.loginForm.controls.category_id.value !== 'undefined') {
+      console.log(this.loginForm.controls.category_id.value)
       formData.append(
         'category_id',
         '' + this.loginForm.controls.category_id.value
@@ -91,17 +97,29 @@ export class NewCategoryComponent implements OnInit {
 
     this.http
       .post(url, formData, { headers: headers })
-      .subscribe((response) => {
-        console.log(response);
+      .subscribe((response: any) => {
+        console.log(response)
+        if (response.created){
+          this.loadCategories();
+          this.changeMode(false, response.created.id, true)
+          this.changeEmit.emit(true);
+        } else if (response.update){
+          this.loadCategories();
+          this.changeMode(false, response.update.id, true)
+          this.changeEmit.emit(true);
+        }
+
       });
   }
 
-  changeMode(newCategory: boolean, categoryId?: number) {
+  changeMode(newCategory: boolean, categoryId?: number, forceUpdate = false) {
+    if (this.categorySelect === categoryId && !forceUpdate){
+      console.log('no load')
+      return;
+    }
+    console.log('load')
     this.newCategory = newCategory;
     this.categorySelect = categoryId;
-
-    console.log(this.newCategory)
-    console.log(this.categorySelect)
 
     if (this.newCategory) {
       this.loginForm.reset();
@@ -115,7 +133,7 @@ export class NewCategoryComponent implements OnInit {
       });
       this.http.get(url, { headers: headers }).subscribe((response: any) => {
         this.category = response;
-        this.loginForm.reset(response);
+        this.loginForm.reset({...response, category_id: response.category_id ? response.category_id : 'undefined'});
       });
     }
   }
@@ -128,7 +146,11 @@ export class NewCategoryComponent implements OnInit {
         'Content-Type': 'application/json',
       });
       this.http.post(url, { headers: headers }).subscribe((response: any) => {
-        console.log(response)
+        if (response.update){
+          this.loadCategories();
+          this.changeMode(false, response.update.id, true)
+          this.changeEmit.emit(true);
+        }
       });
     }
   }

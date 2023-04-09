@@ -63,11 +63,10 @@
       />
     </div>
 
-    <div>
+    <div *ngIf="category?.image">
       <button (click)="deleteImage()">X</button>
       <img
         class="img-fluid"
-        *ngIf="category?.image"
         [src]="'http://localhost:8080/' + category.image"
       />
     </div>
