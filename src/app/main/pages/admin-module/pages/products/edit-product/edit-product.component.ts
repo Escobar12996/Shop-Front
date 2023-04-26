@@ -29,7 +29,7 @@ export class EditProductComponent implements OnInit, OnChanges {
   constructor(private alservices: AllServices, private http: HttpClient) {}
 
   ngOnInit(): void {
-    const url = `http://localhost:8080/api/administration/newProduct/getCategories`;
+    const url = `http://192.168.214.131:8000/api/administration/newProduct/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
@@ -57,7 +57,7 @@ export class EditProductComponent implements OnInit, OnChanges {
       return;
     }
 
-    const url = `http://localhost:8080/api/administration/newProduct`;
+    const url = `http://192.168.214.131:8000/api/administration/newProduct`;
 
     let headers = new HttpHeaders({
       Accept: 'application/json',

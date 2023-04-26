@@ -33,7 +33,7 @@ export class NewCategoryComponent implements OnInit {
   }
 
 loadCategories(){
-  const url = `http://localhost:8080/api/administration/newCategory/getCategories`;
+  const url = `http://192.168.214.131:8000/api/administration/newCategory/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
@@ -59,9 +59,9 @@ loadCategories(){
     let url = null;
 
     if (this.newCategory){
-      url = `http://localhost:8080/api/administration/newCategory`;
+      url = `http://192.168.214.131:8000/api/administration/newCategory`;
     } else if (this.categorySelect && !this.newCategory){
-      url = `http://localhost:8080/api/administration/categoryEdit/${this.categorySelect}`;
+      url = `http://192.168.214.131:8000/api/administration/categoryEdit/${this.categorySelect}`;
     } else {
       return;
     }
@@ -126,7 +126,7 @@ loadCategories(){
       this.category = undefined;
     } else if (!this.newCategory && this.categorySelect) {
 
-      const url = `http://localhost:8080/api/administration/categoryEdit/${this.categorySelect}`;
+      const url = `http://192.168.214.131:8000/api/administration/categoryEdit/${this.categorySelect}`;
       let headers = new HttpHeaders({
         Accept: 'application/json',
         'Content-Type': 'application/json',
@@ -140,7 +140,7 @@ loadCategories(){
 
   deleteImage() {
     if (!this.newCategory && this.categorySelect) {
-      const url = `http://localhost:8080/api/administration/categoryDeleteImage/${this.categorySelect}`;
+      const url = `http://192.168.214.131:8000/api/administration/categoryDeleteImage/${this.categorySelect}`;
       let headers = new HttpHeaders({
         Accept: 'application/json',
         'Content-Type': 'application/json',

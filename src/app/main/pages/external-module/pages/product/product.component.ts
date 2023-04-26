@@ -31,7 +31,7 @@ export class ProductComponent implements OnInit {
 
   loadPage() {
     this.allservices.loadPageAdd();
-    const url = `http://localhost:8080/api/product/` + this.productUrl;
+    const url = `http://192.168.214.131:8000/api/product/` + this.productUrl;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',

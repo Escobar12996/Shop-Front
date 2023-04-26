@@ -19,7 +19,7 @@ export class CategoryComponent implements OnInit {
   }
 
   loadCategories() {
-    const url = `http://localhost:8080/api/administration/getCategories`;
+    const url = `http://192.168.214.131:8000/api/administration/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
