@@ -31,7 +31,7 @@ export class CategoryComponent implements OnInit {
 
   loadPage() {
     this.allservices.loadPageAdd();
-    const url = `http://192.168.214.131:8000/api/category/` + this.categoryUrl;
+    const url = `http://192.168.217.128:8000/api/category/` + this.categoryUrl;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',

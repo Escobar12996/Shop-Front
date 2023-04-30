@@ -28,7 +28,7 @@ export class ProductComponent implements OnInit {
     this.formFind.get('category_id')?.valueChanges.subscribe((value) => {
       if (value) {
         const url =
-          `http://192.168.214.131:8000/api/administration/products/` + value;
+          `http://192.168.217.128:8000/api/administration/products/` + value;
         let headers = new HttpHeaders({
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -39,7 +39,7 @@ export class ProductComponent implements OnInit {
       }
     });
 
-    const url = `http://192.168.214.131:8000/api/administration/newProduct/getCategories`;
+    const url = `http://192.168.217.128:8000/api/administration/newProduct/getCategories`;
     let headers = new HttpHeaders({
       Accept: 'application/json',
       'Content-Type': 'application/json',
