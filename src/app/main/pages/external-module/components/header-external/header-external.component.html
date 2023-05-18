@@ -16,12 +16,12 @@
           <div class="w-auto">
             <p
               class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 hover:bg-slate-50 cursor-pointer w-auto"
-              *ngIf="!category.subcategories"
+              *ngIf="!category.subCategories?.length"
               [innerText]="category.name"
               [routerLink]="['/category', category.url]"
             ></p>
           </div>
-          <div class="w-auto" *ngIf="category.subcategories" (mouseenter)="disableEnableViewCategory(category)"
+          <div class="w-auto" *ngIf="category.subCategories?.length" (mouseenter)="disableEnableViewCategory(category)"
           (mouseleave)="disableEnableViewCategory(category)">
             <p
               class="font-semibold text-gray-500 pl-4 pr-4 pb-1 pt-1 bg-gray-200 flex hover:bg-slate-50 cursor-pointer"
@@ -53,7 +53,7 @@
                 ></li>
                 <li
                   class="hover:bg-slate-50 cursor-pointer rounded-md py-1 px-3"
-                  *ngFor="let sub of category.subcategories"
+                  *ngFor="let sub of category.subCategories"
                   [innerText]="sub.name"
                   [routerLink]="['/category', sub.url]"
                 ></li>

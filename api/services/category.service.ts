@@ -8,7 +8,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-
+import { Category } from '../models/category';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +24,7 @@ export class CategoryService extends BaseService {
   /**
    * Path part for operation getCategoriesMenu
    */
-  static readonly GetCategoriesMenuPath = '/administration/getCategories';
+  static readonly GetCategoriesMenuPath = '/getCategoriesMenu';
 
   /**
    * Category for Menu.
@@ -36,20 +36,26 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  getCategoriesMenu$Response(params?: {
+  getCategoriesMenu$Response(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<Array<{
-'id'?: number;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number | null;
-}>>> {
+): Observable<StrictHttpResponse<Array<Category>>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.GetCategoriesMenuPath, 'get');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
     }
 
     return this.http.request(rb.build({
@@ -59,13 +65,7 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Array<{
-        'id'?: number;
-        'url'?: string;
-        'name'?: string;
-        'description'?: string;
-        'category_id'?: number | null;
-        }>>;
+        return r as StrictHttpResponse<Array<Category>>;
       })
     );
   }
@@ -80,32 +80,24 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  getCategoriesMenu(params?: {
+  getCategoriesMenu(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
   },
   context?: HttpContext
 
-): Observable<Array<{
-'id'?: number;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number | null;
-}>> {
+): Observable<Array<Category>> {
 
     return this.getCategoriesMenu$Response(params,context).pipe(
-      map((r: StrictHttpResponse<Array<{
-'id'?: number;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number | null;
-}>>) => r.body as Array<{
-'id'?: number;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number | null;
-}>)
+      map((r: StrictHttpResponse<Array<Category>>) => r.body as Array<Category>)
     );
   }
 
@@ -127,6 +119,16 @@ export class CategoryService extends BaseService {
   externalCategory$Response(params: {
 
     /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
+
+    /**
      * URL of the category to edit
      */
     url: string;
@@ -134,40 +136,13 @@ export class CategoryService extends BaseService {
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'category'?: {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-'inferior'?: Array<{
-}>;
-};
-'products'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>;
+'category'?: Category;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.ExternalCategoryPath, 'get');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('url', params.url, {});
     }
 
@@ -179,36 +154,7 @@ export class CategoryService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'category'?: {
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'image'?: string | null;
-        'description'?: string;
-        'category_id'?: number | null;
-        'inferior'?: Array<{
-        }>;
-        };
-        'products'?: Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'description'?: string;
-        'category_id'?: number;
-        'images'?: Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'product_id'?: number;
-        'name'?: string;
-        'image'?: string;
-        'number'?: string;
-        }>;
-        }>;
+        'category'?: Category;
         }>;
       })
     );
@@ -227,6 +173,16 @@ export class CategoryService extends BaseService {
   externalCategory(params: {
 
     /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
+
+    /**
      * URL of the category to edit
      */
     url: string;
@@ -234,101 +190,14 @@ export class CategoryService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'category'?: {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-'inferior'?: Array<{
-}>;
-};
-'products'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>;
+'category'?: Category;
 }> {
 
     return this.externalCategory$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'category'?: {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-'inferior'?: Array<{
-}>;
-};
-'products'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>;
+'category'?: Category;
 }>) => r.body as {
-'category'?: {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-'inferior'?: Array<{
-}>;
-};
-'products'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>;
+'category'?: Category;
 })
     );
   }
@@ -348,23 +217,28 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newCategoryGetCategories$Response(params?: {
+  newCategoryGetCategories$Response(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>>> {
+): Observable<StrictHttpResponse<{
+'category'?: Category;
+}>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.NewCategoryGetCategoriesPath, 'get');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
     }
 
     return this.http.request(rb.build({
@@ -374,16 +248,9 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'image'?: string | null;
-        'description'?: string;
-        'category_id'?: number | null;
-        }>>;
+        return r as StrictHttpResponse<{
+        'category'?: Category;
+        }>;
       })
     );
   }
@@ -398,41 +265,30 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newCategoryGetCategories(params?: {
+  newCategoryGetCategories(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
   },
   context?: HttpContext
 
-): Observable<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>> {
+): Observable<{
+'category'?: Category;
+}> {
 
     return this.newCategoryGetCategories$Response(params,context).pipe(
-      map((r: StrictHttpResponse<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>>) => r.body as Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>)
+      map((r: StrictHttpResponse<{
+'category'?: Category;
+}>) => r.body as {
+'category'?: Category;
+})
     );
   }
 
@@ -451,23 +307,28 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newProductGetCategories$Response(params?: {
+  newProductGetCategories$Response(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>>> {
+): Observable<StrictHttpResponse<{
+'category'?: Category;
+}>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.NewProductGetCategoriesPath, 'get');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
     }
 
     return this.http.request(rb.build({
@@ -477,16 +338,9 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'image'?: string | null;
-        'description'?: string;
-        'category_id'?: number | null;
-        }>>;
+        return r as StrictHttpResponse<{
+        'category'?: Category;
+        }>;
       })
     );
   }
@@ -501,41 +355,30 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newProductGetCategories(params?: {
+  newProductGetCategories(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
   },
   context?: HttpContext
 
-): Observable<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>> {
+): Observable<{
+'category'?: Category;
+}> {
 
     return this.newProductGetCategories$Response(params,context).pipe(
-      map((r: StrictHttpResponse<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>>) => r.body as Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
-}>)
+      map((r: StrictHttpResponse<{
+'category'?: Category;
+}>) => r.body as {
+'category'?: Category;
+})
     );
   }
 
@@ -557,6 +400,16 @@ export class CategoryService extends BaseService {
   getEditCategory$Response(params: {
 
     /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
+
+    /**
      * ID of the category to edit
      */
     id: number;
@@ -564,18 +417,13 @@ export class CategoryService extends BaseService {
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
+'category'?: Category;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.GetEditCategoryPath, 'get');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
     }
 
@@ -587,14 +435,7 @@ export class CategoryService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'image'?: string | null;
-        'description'?: string;
-        'category_id'?: number | null;
+        'category'?: Category;
         }>;
       })
     );
@@ -613,6 +454,16 @@ export class CategoryService extends BaseService {
   getEditCategory(params: {
 
     /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
+
+    /**
      * ID of the category to edit
      */
     id: number;
@@ -620,35 +471,14 @@ export class CategoryService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
+'category'?: Category;
 }> {
 
     return this.getEditCategory$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
+'category'?: Category;
 }>) => r.body as {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'image'?: string | null;
-'description'?: string;
-'category_id'?: number | null;
+'category'?: Category;
 })
     );
   }
@@ -669,6 +499,16 @@ export class CategoryService extends BaseService {
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
   editCategory$FormData$Response(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -719,6 +559,8 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.EditCategoryPath, 'post');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
       rb.body(params.body, 'multipart/form-data');
     }
@@ -757,6 +599,16 @@ export class CategoryService extends BaseService {
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
   editCategory$FormData(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -845,6 +697,16 @@ export class CategoryService extends BaseService {
   editCategory$Json$Response(params: {
 
     /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
+
+    /**
      * ID of the category to edit
      */
     id: number;
@@ -867,6 +729,8 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.EditCategoryPath, 'post');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
       rb.body(params.body, 'application/json');
     }
@@ -905,6 +769,16 @@ export class CategoryService extends BaseService {
    * This method sends `application/json` and handles request body of type `application/json`.
    */
   editCategory$Json(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -969,18 +843,28 @@ export class CategoryService extends BaseService {
    *
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
-  registerCategory$FormData$Response(params?: {
+  registerCategory$FormData$Response(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
     body?: {
 
 /**
  * Name of Category
  */
-'name': text;
+'name': string;
 
 /**
  * Description of Category
  */
-'description': text;
+'description': string;
 
 /**
  * If category depend of another category
@@ -996,20 +880,13 @@ export class CategoryService extends BaseService {
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.RegisterCategoryPath, 'post');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.body(params.body, 'multipart/form-data');
     }
 
@@ -1021,16 +898,7 @@ export class CategoryService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'created'?: {
-        'url'?: string;
-        'name'?: string;
-        'image'?: string;
-        'description'?: string;
-        'category_id'?: string;
-        'updated_at'?: string;
-        'created_at'?: string;
-        'id'?: number;
-        };
+        'category'?: Category;
         }>;
       })
     );
@@ -1046,18 +914,28 @@ export class CategoryService extends BaseService {
    *
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
-  registerCategory$FormData(params?: {
+  registerCategory$FormData(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
     body?: {
 
 /**
  * Name of Category
  */
-'name': text;
+'name': string;
 
 /**
  * Description of Category
  */
-'description': text;
+'description': string;
 
 /**
  * If category depend of another category
@@ -1073,41 +951,14 @@ export class CategoryService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 }> {
 
     return this.registerCategory$FormData$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 }>) => r.body as {
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 })
     );
   }
@@ -1122,26 +973,29 @@ export class CategoryService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  registerCategory$Json$Response(params?: {
+  registerCategory$Json$Response(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
     body?: any
   },
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.RegisterCategoryPath, 'post');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.body(params.body, 'application/json');
     }
 
@@ -1153,16 +1007,7 @@ export class CategoryService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'created'?: {
-        'url'?: string;
-        'name'?: string;
-        'image'?: string;
-        'description'?: string;
-        'category_id'?: string;
-        'updated_at'?: string;
-        'created_at'?: string;
-        'id'?: number;
-        };
+        'category'?: Category;
         }>;
       })
     );
@@ -1178,47 +1023,30 @@ export class CategoryService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  registerCategory$Json(params?: {
+  registerCategory$Json(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
     body?: any
   },
   context?: HttpContext
 
 ): Observable<{
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 }> {
 
     return this.registerCategory$Json$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 }>) => r.body as {
-'created'?: {
-'url'?: string;
-'name'?: string;
-'image'?: string;
-'description'?: string;
-'category_id'?: string;
-'updated_at'?: string;
-'created_at'?: string;
-'id'?: number;
-};
+'category'?: Category;
 })
     );
   }
@@ -1241,6 +1069,16 @@ export class CategoryService extends BaseService {
   deleteCategoryImage$Response(params: {
 
     /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
+
+    /**
      * ID of the category to edit
      */
     id: number;
@@ -1253,6 +1091,8 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.DeleteCategoryImagePath, 'post');
     if (params) {
+      rb.header('Accept', params.Accept, {});
+      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
     }
 
@@ -1281,6 +1121,16 @@ export class CategoryService extends BaseService {
    * This method doesn't expect any request body.
    */
   deleteCategoryImage(params: {
+
+    /**
+     * Accept Header
+     */
+    Accept: string;
+
+    /**
+     * Content Type Header
+     */
+    'Content-Type': string;
 
     /**
      * ID of the category to edit

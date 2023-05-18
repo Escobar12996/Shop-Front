@@ -8,6 +8,7 @@ import { AppComponent } from './app.component';
 import { AllServices } from './services/allServices.service';
 import { httpInterceptorProviders } from './services/interceptors';
 import { LoginServices } from './services/login.service';
+import { ApiModule } from 'api/api.module';
 
 @NgModule({
   declarations: [
@@ -18,6 +19,7 @@ import { LoginServices } from './services/login.service';
     AppRoutingModule,
     RouterModule,
     HttpClientModule,
+    ApiModule.forRoot({ rootUrl: 'http://localhost:8000/api' }),
   ],
   providers: [
     LoginServices,

@@ -8,7 +8,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-
+import { Product } from '../models/product';
 
 @Injectable({
   providedIn: 'root',
@@ -38,8 +38,8 @@ export class ProductService extends BaseService {
    */
   newProduct$FormData$Response(params?: {
     body?: {
-'name': text;
-'description': text;
+'name': string;
+'description': string;
 'category_id': number;
 'images[]': Array<Blob>;
 }
@@ -81,8 +81,8 @@ export class ProductService extends BaseService {
    */
   newProduct$FormData(params?: {
     body?: {
-'name': text;
-'description': text;
+'name': string;
+'description': string;
 'category_id': number;
 'images[]': Array<Blob>;
 }
@@ -193,22 +193,7 @@ export class ProductService extends BaseService {
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProductService.GetEditProductPath, 'get');
@@ -224,22 +209,7 @@ export class ProductService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'description'?: string;
-        'category_id'?: number;
-        'images'?: Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'product_id'?: number;
-        'name'?: string;
-        'image'?: string;
-        'number'?: string;
-        }>;
+        'product'?: Product;
         }>;
       })
     );
@@ -265,59 +235,14 @@ export class ProductService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 }> {
 
     return this.getEditProduct$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 }>) => r.body as {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 })
     );
   }
@@ -341,24 +266,7 @@ export class ProductService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>>> {
+): Observable<StrictHttpResponse<Array<Product>>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProductService.GetNewsProductPath, 'get');
     if (params) {
@@ -371,24 +279,7 @@ export class ProductService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'description'?: string;
-        'category_id'?: number;
-        'images'?: Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'product_id'?: number;
-        'name'?: string;
-        'image'?: string;
-        'number'?: string;
-        }>;
-        }>>;
+        return r as StrictHttpResponse<Array<Product>>;
       })
     );
   }
@@ -407,61 +298,10 @@ export class ProductService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>> {
+): Observable<Array<Product>> {
 
     return this.getNewsProduct$Response(params,context).pipe(
-      map((r: StrictHttpResponse<Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>>) => r.body as Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
-}>)
+      map((r: StrictHttpResponse<Array<Product>>) => r.body as Array<Product>)
     );
   }
 
@@ -490,22 +330,7 @@ export class ProductService extends BaseService {
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProductService.ExternalProductPath, 'get');
@@ -521,22 +346,7 @@ export class ProductService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'url'?: string;
-        'name'?: string;
-        'description'?: string;
-        'category_id'?: number;
-        'images'?: Array<{
-        'id'?: number;
-        'created_at'?: string;
-        'updated_at'?: string;
-        'product_id'?: number;
-        'name'?: string;
-        'image'?: string;
-        'number'?: string;
-        }>;
+        'product'?: Product;
         }>;
       })
     );
@@ -562,59 +372,14 @@ export class ProductService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 }> {
 
     return this.externalProduct$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 }>) => r.body as {
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'url'?: string;
-'name'?: string;
-'description'?: string;
-'category_id'?: number;
-'images'?: Array<{
-'id'?: number;
-'created_at'?: string;
-'updated_at'?: string;
-'product_id'?: number;
-'name'?: string;
-'image'?: string;
-'number'?: string;
-}>;
+'product'?: Product;
 })
     );
   }
