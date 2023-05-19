@@ -19,7 +19,7 @@ import { ApiModule } from 'api/api.module';
     AppRoutingModule,
     RouterModule,
     HttpClientModule,
-    ApiModule.forRoot({ rootUrl: 'http://localhost:8000/api' }),
+    ApiModule.forRoot({ rootUrl: 'http://192.168.214.131:8000/api' }),
   ],
   providers: [
     LoginServices,

@@ -16,6 +16,6 @@ export class CardProductComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    this.image = 'http://192.168.217.128:8000/' + this.product.images[0].image;
+    this.image = 'http://192.168.214.131:8000/' + this.product.images[0].image;
   }
 }

@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { CategoryAndProducts } from 'api/models';
 import { CategoryService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
@@ -10,9 +11,8 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./category.component.scss'],
 })
 export class CategoryComponent implements OnInit {
-  loading: boolean = false;
   categoryUrl: string = '';
-  category: any = undefined;
+  category: CategoryAndProducts | undefined;
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -33,20 +33,11 @@ export class CategoryComponent implements OnInit {
 
   loadPage() {
     this.allservices.loadPageAdd();
-
-this.categoryService.externalCategory({url: this.categoryUrl}).subscribe(response => {
-  console.log(response)
-})
-
-    const url = `http://192.168.217.128:8000/api/category/` + this.categoryUrl;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      this.allservices.loadPageDisable()
-      this.loading = true;
-      this.category = response;
-    });
+    this.categoryService
+      .externalCategory({ url: this.categoryUrl })
+      .subscribe((response: CategoryAndProducts) => {
+        this.category = response;
+        this.allservices.loadPageDisable();
+      });
   }
 }

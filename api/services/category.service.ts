@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 
 import { Category } from '../models/category';
+import { CategoryAndProducts } from '../models/category-and-products';
 
 @Injectable({
   providedIn: 'root',
@@ -104,9 +105,7 @@ export class CategoryService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<{
-'category'?: Category;
-}>> {
+): Observable<StrictHttpResponse<CategoryAndProducts>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.ExternalCategoryPath, 'get');
     if (params) {
@@ -120,9 +119,7 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<{
-        'category'?: Category;
-        }>;
+        return r as StrictHttpResponse<CategoryAndProducts>;
       })
     );
   }
@@ -146,16 +143,10 @@ export class CategoryService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<{
-'category'?: Category;
-}> {
+): Observable<CategoryAndProducts> {
 
     return this.externalCategory$Response(params,context).pipe(
-      map((r: StrictHttpResponse<{
-'category'?: Category;
-}>) => r.body as {
-'category'?: Category;
-})
+      map((r: StrictHttpResponse<CategoryAndProducts>) => r.body as CategoryAndProducts)
     );
   }
 
