@@ -1,6 +1,7 @@
 import { Injectable, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { UserService } from 'api/services';
 
 interface LoginProfile {
   token: string;
@@ -23,9 +24,8 @@ interface InitLogin {
 })
 export class LoginServices {
   private profile: LoginProfile | undefined;
-  private apiUrl: string = 'http://192.168.217.128:8000';
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private userService: UserService) {
     this.profile = JSON.parse('' + localStorage.getItem('profile'));
   }
 
@@ -37,14 +37,7 @@ export class LoginServices {
   }
 
   public login(user: InitLogin): Observable<any> {
-    const url = `${this.apiUrl}/api/login`;
-
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-
-    return this.http.post(url, user, { headers: headers }).pipe(
+    return this.userService.loginUser({ body: { email: user.email, password: user.password } }).pipe(
       tap((res) => {
         localStorage.setItem('profile', JSON.stringify(res));
         this.profile = JSON.parse('' + localStorage.getItem('profile'));
@@ -53,24 +46,15 @@ export class LoginServices {
   }
 
   public getUser(): Observable<any> {
-    const url = `${this.apiUrl}/api/user`;
-    const user = JSON.parse('' + localStorage.getItem('profile'));
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + user?.token,
-    });
-    return this.http
-      .get(url, { headers: headers })
-      .pipe(
-        tap((res: any) => {
-          this.profile = JSON.parse('' + localStorage.getItem('profile'));
-          if (this.profile) {
-            this.profile.user = res;
-            localStorage.setItem('profile', JSON.stringify(this.profile));
-          }
-        })
-      );
+    return this.userService.getInfoUser().pipe(
+      tap((res: any) => {
+        this.profile = JSON.parse('' + localStorage.getItem('profile'));
+        if (this.profile) {
+          this.profile.user = res;
+          localStorage.setItem('profile', JSON.stringify(this.profile));
+        }
+      })
+    );
   }
 
   removeProfile() {

@@ -9,6 +9,7 @@ import { AllServices } from './services/allServices.service';
 import { httpInterceptorProviders } from './services/interceptors';
 import { LoginServices } from './services/login.service';
 import { ApiModule } from 'api/api.module';
+import { environment } from 'src/assets/environments/environment';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,7 @@ import { ApiModule } from 'api/api.module';
     AppRoutingModule,
     RouterModule,
     HttpClientModule,
-    ApiModule.forRoot({ rootUrl: 'http://localhost:8000/api' }),
+    ApiModule.forRoot({ rootUrl: environment.apiUrl + '/api' }),
   ],
   providers: [
     LoginServices,

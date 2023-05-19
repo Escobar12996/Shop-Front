@@ -22,6 +22,99 @@ export class UserService extends BaseService {
   }
 
   /**
+   * Path part for operation getInfoUser
+   */
+  static readonly GetInfoUserPath = '/user';
+
+  /**
+   * Get Info User.
+   *
+   * Get Info User
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `getInfoUser()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  getInfoUser$Response(params?: {
+  },
+  context?: HttpContext
+
+): Observable<StrictHttpResponse<{
+'token'?: string;
+'user'?: {
+'user'?: string;
+'name'?: string;
+'email'?: string;
+};
+}>> {
+
+    const rb = new RequestBuilder(this.rootUrl, UserService.GetInfoUserPath, 'get');
+    if (params) {
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'application/json',
+      context: context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<{
+        'token'?: string;
+        'user'?: {
+        'user'?: string;
+        'name'?: string;
+        'email'?: string;
+        };
+        }>;
+      })
+    );
+  }
+
+  /**
+   * Get Info User.
+   *
+   * Get Info User
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `getInfoUser$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  getInfoUser(params?: {
+  },
+  context?: HttpContext
+
+): Observable<{
+'token'?: string;
+'user'?: {
+'user'?: string;
+'name'?: string;
+'email'?: string;
+};
+}> {
+
+    return this.getInfoUser$Response(params,context).pipe(
+      map((r: StrictHttpResponse<{
+'token'?: string;
+'user'?: {
+'user'?: string;
+'name'?: string;
+'email'?: string;
+};
+}>) => r.body as {
+'token'?: string;
+'user'?: {
+'user'?: string;
+'name'?: string;
+'email'?: string;
+};
+})
+    );
+  }
+
+  /**
    * Path part for operation loginUser
    */
   static readonly LoginUserPath = '/login';
