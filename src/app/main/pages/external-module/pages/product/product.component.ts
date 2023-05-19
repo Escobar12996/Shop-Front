@@ -37,7 +37,7 @@ export class ProductComponent implements OnInit {
       'Content-Type': 'application/json',
     });
     this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      this.allservices.loadPageDis();
+      this.allservices.loadPageDisable();
       this.loading = true;
       this.product = response;
       console.log(this.product);

@@ -8,6 +8,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
+
 import { Product } from '../models/product';
 
 @Injectable({

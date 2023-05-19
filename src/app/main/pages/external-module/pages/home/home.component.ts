@@ -1,5 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { Product } from 'api/models';
+import { ProductService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
@@ -9,22 +11,17 @@ import { AllServices } from 'src/app/services/allServices.service';
 })
 export class HomeComponent implements OnInit {
 
-newProducts: any = [];
+  newProducts: Product[] = [];
 
-  constructor(private alservices: AllServices, private http: HttpClient) {}
+  constructor(private alservices: AllServices, private http: HttpClient, private productsService: ProductService) { }
 
   ngOnInit(): void {
     this.alservices.loadPageAdd();
-    const url = `http://192.168.217.128:8000/api/newsProducts`;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
-      this.newProducts = response;
-      this.alservices.loadPageDis()
-    });
+
+    this.productsService.getNewsProduct().subscribe((products: Product[]) => {
+      this.newProducts = products;
+      this.alservices.loadPageDisable()
+    })
   }
 
 }

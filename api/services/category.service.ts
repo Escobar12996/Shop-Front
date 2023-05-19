@@ -8,6 +8,7 @@ import { StrictHttpResponse } from '../strict-http-response';
 import { RequestBuilder } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
+
 import { Category } from '../models/category';
 
 @Injectable({
@@ -36,17 +37,7 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  getCategoriesMenu$Response(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  getCategoriesMenu$Response(params?: {
   },
   context?: HttpContext
 
@@ -54,8 +45,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.GetCategoriesMenuPath, 'get');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
     }
 
     return this.http.request(rb.build({
@@ -80,17 +69,7 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  getCategoriesMenu(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  getCategoriesMenu(params?: {
   },
   context?: HttpContext
 
@@ -119,16 +98,6 @@ export class CategoryService extends BaseService {
   externalCategory$Response(params: {
 
     /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
-
-    /**
      * URL of the category to edit
      */
     url: string;
@@ -141,8 +110,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.ExternalCategoryPath, 'get');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('url', params.url, {});
     }
 
@@ -171,16 +138,6 @@ export class CategoryService extends BaseService {
    * This method doesn't expect any request body.
    */
   externalCategory(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
 
     /**
      * URL of the category to edit
@@ -217,17 +174,7 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newCategoryGetCategories$Response(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  newCategoryGetCategories$Response(params?: {
   },
   context?: HttpContext
 
@@ -237,8 +184,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.NewCategoryGetCategoriesPath, 'get');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
     }
 
     return this.http.request(rb.build({
@@ -265,17 +210,7 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newCategoryGetCategories(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  newCategoryGetCategories(params?: {
   },
   context?: HttpContext
 
@@ -307,17 +242,7 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newProductGetCategories$Response(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  newProductGetCategories$Response(params?: {
   },
   context?: HttpContext
 
@@ -327,8 +252,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.NewProductGetCategoriesPath, 'get');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
     }
 
     return this.http.request(rb.build({
@@ -355,17 +278,7 @@ export class CategoryService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  newProductGetCategories(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  newProductGetCategories(params?: {
   },
   context?: HttpContext
 
@@ -400,16 +313,6 @@ export class CategoryService extends BaseService {
   getEditCategory$Response(params: {
 
     /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
-
-    /**
      * ID of the category to edit
      */
     id: number;
@@ -422,8 +325,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.GetEditCategoryPath, 'get');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
     }
 
@@ -452,16 +353,6 @@ export class CategoryService extends BaseService {
    * This method doesn't expect any request body.
    */
   getEditCategory(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -499,16 +390,6 @@ export class CategoryService extends BaseService {
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
   editCategory$FormData$Response(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -559,8 +440,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.EditCategoryPath, 'post');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
       rb.body(params.body, 'multipart/form-data');
     }
@@ -599,16 +478,6 @@ export class CategoryService extends BaseService {
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
   editCategory$FormData(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -697,16 +566,6 @@ export class CategoryService extends BaseService {
   editCategory$Json$Response(params: {
 
     /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
-
-    /**
      * ID of the category to edit
      */
     id: number;
@@ -729,8 +588,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.EditCategoryPath, 'post');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
       rb.body(params.body, 'application/json');
     }
@@ -769,16 +626,6 @@ export class CategoryService extends BaseService {
    * This method sends `application/json` and handles request body of type `application/json`.
    */
   editCategory$Json(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
 
     /**
      * ID of the category to edit
@@ -843,17 +690,7 @@ export class CategoryService extends BaseService {
    *
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
-  registerCategory$FormData$Response(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  registerCategory$FormData$Response(params?: {
     body?: {
 
 /**
@@ -885,8 +722,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.RegisterCategoryPath, 'post');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.body(params.body, 'multipart/form-data');
     }
 
@@ -914,17 +749,7 @@ export class CategoryService extends BaseService {
    *
    * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
    */
-  registerCategory$FormData(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  registerCategory$FormData(params?: {
     body?: {
 
 /**
@@ -973,17 +798,7 @@ export class CategoryService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  registerCategory$Json$Response(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  registerCategory$Json$Response(params?: {
     body?: any
   },
   context?: HttpContext
@@ -994,8 +809,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.RegisterCategoryPath, 'post');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.body(params.body, 'application/json');
     }
 
@@ -1023,17 +836,7 @@ export class CategoryService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  registerCategory$Json(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
+  registerCategory$Json(params?: {
     body?: any
   },
   context?: HttpContext
@@ -1069,16 +872,6 @@ export class CategoryService extends BaseService {
   deleteCategoryImage$Response(params: {
 
     /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
-
-    /**
      * ID of the category to edit
      */
     id: number;
@@ -1091,8 +884,6 @@ export class CategoryService extends BaseService {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.DeleteCategoryImagePath, 'post');
     if (params) {
-      rb.header('Accept', params.Accept, {});
-      rb.header('Content-Type', params['Content-Type'], {});
       rb.path('id', params.id, {});
     }
 
@@ -1121,16 +912,6 @@ export class CategoryService extends BaseService {
    * This method doesn't expect any request body.
    */
   deleteCategoryImage(params: {
-
-    /**
-     * Accept Header
-     */
-    Accept: string;
-
-    /**
-     * Content Type Header
-     */
-    'Content-Type': string;
 
     /**
      * ID of the category to edit

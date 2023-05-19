@@ -22,10 +22,7 @@ export class HeaderExternalComponent implements OnInit {
   ngOnInit(): void {
     this.alservices.loadPageAdd();
 
-    this.categoriesMenu.getCategoriesMenu({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    }).subscribe((categories: Category[]) => {
+    this.categoriesMenu.getCategoriesMenu().subscribe((categories: Category[]) => {
       this.categories = categories.filter(
         (category: Category) => category.category_id === null
       ).map((category: Category) => {
@@ -37,6 +34,8 @@ export class HeaderExternalComponent implements OnInit {
         }
         return menu;
       });
+      this.alservices.loadPageDisable();
+
     })
   }
 

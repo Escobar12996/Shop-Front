@@ -19,7 +19,7 @@ export class AllServices {
     this.loadingNumber.next(this.loadingNumber.value + 1);
   }
 
-  loadPageDis() {
+  loadPageDisable() {
     if (this.loadingNumber.value > 0) {
       this.loadingNumber.next(this.loadingNumber.value - 1);
     }
