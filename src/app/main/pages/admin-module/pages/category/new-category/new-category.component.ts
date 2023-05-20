@@ -1,7 +1,11 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Category } from 'api/models';
+import { CategoryService } from 'api/services/category.service';
+import { Observable } from 'rxjs';
 import { AllServices } from 'src/app/services/allServices.service';
+import { environment } from 'src/assets/environments/environment';
 
 @Component({
   selector: 'app-new-category',
@@ -9,38 +13,40 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./new-category.component.scss'],
 })
 export class NewCategoryComponent implements OnInit {
-
-  loginForm = new FormGroup({
-    name: new FormControl(null, [Validators.required]),
-    description: new FormControl(null, [Validators.required]),
+  categoryForm = new FormGroup({
+    name: new FormControl('', [Validators.required]),
+    description: new FormControl('', [Validators.required]),
     category_id: new FormControl('undefined'),
-    imageControl: new FormControl(null),
-    changeImageUrl: new FormControl(false),
+    imageControl: new FormControl(''),
+    changeCategoryUrl: new FormControl(false),
   });
 
-  private categoryFile: any = null;
-  public categories: any = [];
+  public enviromentUrl = environment.apiUrl;
+  private categoryFile: File | undefined;
+  public categories: Category[] = [];
   public newCategory: boolean = true;
   private categorySelect: number | undefined;
   public category: any;
 
   @Output() changeEmit: EventEmitter<any> = new EventEmitter();
 
-  constructor(private alservices: AllServices, private http: HttpClient) { }
+  constructor(
+    private alservices: AllServices,
+    private categoryService: CategoryService
+  ) {}
 
   ngOnInit(): void {
+    this.alservices.loadPageAdd();
     this.loadCategories();
   }
 
   loadCategories() {
-    const url = `http://192.168.217.128:8000/api/administration/newCategory/getCategories`;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      this.categories = [{ id: undefined, name: 'Vacio' }, ...response];
-    });
+    this.categoryService
+      .newCategoryGetCategoriesSelect()
+      .subscribe((response: Category[]) => {
+        this.categories = [{ id: undefined, name: 'Vacio' }, ...response];
+        this.alservices.loadPageDisable();
+      });
   }
 
   fileChange(event: any) {
@@ -51,107 +57,106 @@ export class NewCategoryComponent implements OnInit {
   }
 
   sendCategory() {
-    this.loginForm.markAllAsTouched();
-    if (this.loginForm.invalid) {
+    this.categoryForm.markAllAsTouched();
+    if (this.categoryForm.invalid) {
       return;
     }
+    this.alservices.loadPageAdd();
 
-    let url = null;
+    let formValue = this.categoryForm.getRawValue();
+    let callToSend: Observable<any>;
+    const bodyToSend = {
+      name: formValue.name ?? '',
+      updateUrl: formValue.changeCategoryUrl ? 'true' : 'false',
+      image: formValue.imageControl ? this.categoryFile : undefined,
+      description: formValue.description ?? '',
+      category_id:
+        formValue.category_id !== 'undefined'
+          ? parseInt('' + formValue.category_id) ?? ''
+          : undefined,
+    };
 
     if (this.newCategory) {
-      url = `http://192.168.217.128:8000/api/administration/newCategory`;
+      callToSend = this.categoryService.registerCategory$FormData({
+        body: bodyToSend,
+      });
     } else if (this.categorySelect && !this.newCategory) {
-      url = `http://192.168.217.128:8000/api/administration/categoryEdit/${this.categorySelect}`;
+      callToSend = this.categoryService.editCategory$FormData({
+        id: this.categorySelect,
+        body: bodyToSend,
+      });
     } else {
       return;
     }
 
-
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      Authorization:
-        'Bearer' + this.alservices.loginService.getProfile()?.token,
-    });
-
-    let formData: FormData = new FormData();
-    formData.append('name', '' + this.loginForm.controls.name.value);
-
-    if (!this.newCategory) {
-      formData.append('updateUrl', this.loginForm.controls.changeImageUrl.value ? 'true' : 'false');
-    }
-    if (this.categoryFile) {
-      formData.append('image', this.categoryFile);
-    }
-    if (this.loginForm.controls.category_id.value && this.loginForm.controls.category_id.value !== 'undefined' && this.loginForm.controls.category_id.value !== 'null') {
-      console.log(this.loginForm.controls.category_id.value)
-      formData.append(
-        'category_id',
-        '' + this.loginForm.controls.category_id.value
-      );
-    }
-
-    formData.append(
-      'description',
-      '' + this.loginForm.controls.description.value
-    );
-
-    this.http
-      .post(url, formData, { headers: headers })
-      .subscribe((response: any) => {
-        console.log(response)
+    callToSend.subscribe({
+      next: (response: any) => {
         if (response.created) {
           this.loadCategories();
-          this.changeMode(false, response.created.id, true)
+          this.changeMode(false, response.created.id, true);
           this.changeEmit.emit(true);
         } else if (response.update) {
           this.loadCategories();
-          this.changeMode(false, response.update.id, true)
+          this.changeMode(false, response.update.id, true);
           this.changeEmit.emit(true);
         }
-
-      });
+        this.alservices.loadPageDisable();
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
+    });
   }
 
   changeMode(newCategory: boolean, categoryId?: number, forceUpdate = false) {
+
     if (this.categorySelect === categoryId && !forceUpdate) {
-      console.log('no load')
       return;
     }
-    console.log('load')
+    this.alservices.loadPageAdd();
     this.newCategory = newCategory;
     this.categorySelect = categoryId;
 
     if (this.newCategory) {
-      this.loginForm.reset({category_id: 'undefined'});
+      this.categoryForm.reset({ category_id: 'undefined' });
       this.category = undefined;
+      this.alservices.loadPageDisable();
     } else if (!this.newCategory && this.categorySelect) {
-
-      const url = `http://192.168.217.128:8000/api/administration/categoryEdit/${this.categorySelect}`;
-      let headers = new HttpHeaders({
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      });
-      this.http.get(url, { headers: headers }).subscribe((response: any) => {
-        this.category = response;
-        this.loginForm.reset({ ...response, category_id: response.category_id ? response.category_id : 'undefined' });
-      });
+      this.categoryService
+        .getEditCategory({ id: this.categorySelect })
+        .subscribe((response: Category) => {
+          this.category = response;
+          this.categoryForm.reset({
+            ...response,
+            category_id: response?.category_id
+              ? response.category_id.toString()
+              : 'undefined',
+          });
+          this.alservices.loadPageDisable();
+        });
     }
   }
 
   deleteImage() {
     if (!this.newCategory && this.categorySelect) {
-      const url = `http://192.168.217.128:8000/api/administration/categoryDeleteImage/${this.categorySelect}`;
-      let headers = new HttpHeaders({
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      });
-      this.http.post(url, { headers: headers }).subscribe((response: any) => {
-        if (response.update) {
-          this.loadCategories();
-          this.changeMode(false, response.update.id, true)
-          this.changeEmit.emit(true);
-        }
-      });
+      this.alservices.loadPageAdd();
+      this.categoryService
+        .deleteCategoryImage({ id: this.categorySelect })
+        .subscribe({
+          next: (response) => {
+            if (response.update) {
+              this.loadCategories();
+              this.changeMode(false, this.categorySelect, true);
+              this.changeEmit.emit(true);
+            }
+            this.alservices.loadPageDisable();
+          },
+          error: (err) => {
+            console.error('There was an error: ', err);
+            this.alservices.loadPageDisable();
+          },
+        });
     }
   }
 }

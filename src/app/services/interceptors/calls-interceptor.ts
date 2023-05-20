@@ -11,11 +11,6 @@ import { catchError } from 'rxjs/operators';
 import { AllServices } from '../allServices.service';
 import { environment } from 'src/assets/environments/environment';
 
-export const needAuthentication = [
-  '/api/user',
-];
-
-
 @Injectable()
 export class CallsInterceptor implements HttpInterceptor {
   constructor(private allService: AllServices) { }
@@ -25,8 +20,8 @@ export class CallsInterceptor implements HttpInterceptor {
     next: HttpHandler
   ): Observable<HttpEvent<any>> {
     let clonedRequest = req;
-    console.log(clonedRequest.url.replace(environment.apiUrl, ''))
-    if (needAuthentication.includes(clonedRequest.url.replace(environment.apiUrl, ''))) {
+
+    if(this.allService.loginService.getProfile()?.token){
       clonedRequest = clonedRequest.clone({
         headers: req.headers.set('Authorization', `Bearer ${this.allService.loginService.getProfile()?.token}`)
       });

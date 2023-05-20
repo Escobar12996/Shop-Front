@@ -2,7 +2,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { AllServices } from 'src/app/services/allServices.service';
 import { NewCategoryComponent } from './new-category/new-category.component';
-import { CategoryService } from 'api/services';
+import { CategoryService } from 'api/services/category.service';
+import { Category } from 'api/models';
 
 @Component({
   selector: 'app-category',
@@ -16,20 +17,14 @@ export class CategoryComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient, private categoryService: CategoryService) {}
 
   ngOnInit(): void {
+    this.alservices.loadPageAdd();
     this.loadCategories();
   }
 
   loadCategories() {
-
-    
-    const url = `http://192.168.217.128:8000/api/administration/getCategories`;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
-      this.categories = response;
+    this.categoryService.newGetCategories().subscribe((categories: Category[]) => {
+      this.categories = categories;
+      this.alservices.loadPageDisable();
     });
   }
 
@@ -38,7 +33,6 @@ export class CategoryComponent implements OnInit {
   }
 
   onchangeNewCategory(event: any) {
-    console.log(event);
     this.loadCategories();
   }
 }

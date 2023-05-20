@@ -3,6 +3,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AllServices } from 'src/app/services/allServices.service';
 import { EditProductComponent } from './edit-product/edit-product.component';
+import { CategoryService, ProductService } from 'api/services';
+import { Product } from 'api/models';
 
 @Component({
   selector: 'app-product',
@@ -22,30 +24,23 @@ export class ProductComponent implements OnInit {
     category_id: new FormControl(''),
   });
 
-  constructor(private alservices: AllServices, private http: HttpClient) {}
+  constructor(
+    private alservices: AllServices,
+    private productService: ProductService,
+    private categoryService: CategoryService
+  ) {}
 
   ngOnInit(): void {
     this.formFind.get('category_id')?.valueChanges.subscribe((value) => {
       if (value) {
-        const url =
-          `http://192.168.217.128:8000/api/administration/products/` + value;
-        let headers = new HttpHeaders({
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        });
-        this.http.get(url, { headers: headers }).subscribe((response: any) => {
+
+        this.productService.getProductsForEdit({id: parseInt(value)}).subscribe((response: Product[]) => {
           this.products = response;
         });
       }
     });
 
-    const url = `http://192.168.217.128:8000/api/administration/newProduct/getCategories`;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
+    this.categoryService.newGetCategories().subscribe((response) => {
       this.categories = response;
       this.formFind.reset({
         category_id: this.categories[0].id,

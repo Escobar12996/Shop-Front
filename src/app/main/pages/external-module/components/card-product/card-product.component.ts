@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AllServices } from 'src/app/services/allServices.service';
+import { environment } from 'src/assets/environments/environment';
 
 @Component({
   selector: 'app-card-product',
@@ -16,6 +17,6 @@ export class CardProductComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    this.image = 'http://192.168.214.131:8000/' + this.product.images[0].image;
+    this.image = environment.apiUrl + this.product.images[0].image;
   }
 }

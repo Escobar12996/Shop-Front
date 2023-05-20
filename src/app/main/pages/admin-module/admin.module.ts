@@ -9,21 +9,23 @@ import { ProductComponent } from './pages/products/product.component';
 import { CategoryModule } from './pages/category/category.module';
 import { ComponentsInternalModule } from './components/components-Internal.module';
 import { ProductModule } from './pages/products/product.module';
+import { ComponentsExternalModule } from '../external-module/components/components-external.module';
 
 @NgModule({
-  declarations: [
-    AdminComponent,
-    LoginComponent,
-  ],
-  imports: [
-    RouterModule,
-    CommonModule,
-    AdminRoutingModule,
-    ReactiveFormsModule,
-    ComponentsInternalModule,
-    CategoryModule,
-    ProductModule
-  ],
-  providers: [],
+    declarations: [
+        AdminComponent,
+        LoginComponent,
+    ],
+    providers: [],
+    imports: [
+        RouterModule,
+        CommonModule,
+        AdminRoutingModule,
+        ReactiveFormsModule,
+        ComponentsInternalModule,
+        CategoryModule,
+        ProductModule,
+        ComponentsExternalModule
+    ]
 })
 export class AdminPageModule {}

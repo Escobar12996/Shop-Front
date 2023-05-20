@@ -151,29 +151,27 @@ export class CategoryService extends BaseService {
   }
 
   /**
-   * Path part for operation newCategoryGetCategories
+   * Path part for operation newGetCategories
    */
-  static readonly NewCategoryGetCategoriesPath = '/administration/newCategory/getCategories';
+  static readonly NewGetCategoriesPath = '/administration/news/getCategories';
 
   /**
-   * Category for new Category.
+   * Category for New.
    *
-   * Category for new Category
+   * Category for New
    *
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `newCategoryGetCategories()` instead.
+   * To access only the response body, use `newGetCategories()` instead.
    *
    * This method doesn't expect any request body.
    */
-  newCategoryGetCategories$Response(params?: {
+  newGetCategories$Response(params?: {
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<{
-'category'?: Category;
-}>> {
+): Observable<StrictHttpResponse<Array<Category>>> {
 
-    const rb = new RequestBuilder(this.rootUrl, CategoryService.NewCategoryGetCategoriesPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, CategoryService.NewGetCategoriesPath, 'get');
     if (params) {
     }
 
@@ -184,64 +182,54 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<{
-        'category'?: Category;
-        }>;
+        return r as StrictHttpResponse<Array<Category>>;
       })
     );
   }
 
   /**
-   * Category for new Category.
+   * Category for New.
    *
-   * Category for new Category
+   * Category for New
    *
    * This method provides access only to the response body.
-   * To access the full response (for headers, for example), `newCategoryGetCategories$Response()` instead.
+   * To access the full response (for headers, for example), `newGetCategories$Response()` instead.
    *
    * This method doesn't expect any request body.
    */
-  newCategoryGetCategories(params?: {
+  newGetCategories(params?: {
   },
   context?: HttpContext
 
-): Observable<{
-'category'?: Category;
-}> {
+): Observable<Array<Category>> {
 
-    return this.newCategoryGetCategories$Response(params,context).pipe(
-      map((r: StrictHttpResponse<{
-'category'?: Category;
-}>) => r.body as {
-'category'?: Category;
-})
+    return this.newGetCategories$Response(params,context).pipe(
+      map((r: StrictHttpResponse<Array<Category>>) => r.body as Array<Category>)
     );
   }
 
   /**
-   * Path part for operation newProductGetCategories
+   * Path part for operation newCategoryGetCategoriesSelect
    */
-  static readonly NewProductGetCategoriesPath = '/administration/newProduct/getCategories';
+  static readonly NewCategoryGetCategoriesSelectPath = '/administration/newCategory/newCategoryGetCategoriesSelect';
 
   /**
-   * Category for new Product.
+   * Category for new Category Select.
    *
-   * Category for new Product
+   * Category for new Category Select
    *
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `newProductGetCategories()` instead.
+   * To access only the response body, use `newCategoryGetCategoriesSelect()` instead.
    *
    * This method doesn't expect any request body.
    */
-  newProductGetCategories$Response(params?: {
+  newCategoryGetCategoriesSelect$Response(params?: {
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<{
-'category'?: Category;
-}>> {
+): Observable<StrictHttpResponse<Array<Category>>> {
 
-    const rb = new RequestBuilder(this.rootUrl, CategoryService.NewProductGetCategoriesPath, 'get');
+    const rb = new RequestBuilder(this.rootUrl, CategoryService.NewCategoryGetCategoriesSelectPath, 'get');
     if (params) {
     }
 
@@ -252,37 +240,29 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<{
-        'category'?: Category;
-        }>;
+        return r as StrictHttpResponse<Array<Category>>;
       })
     );
   }
 
   /**
-   * Category for new Product.
+   * Category for new Category Select.
    *
-   * Category for new Product
+   * Category for new Category Select
    *
    * This method provides access only to the response body.
-   * To access the full response (for headers, for example), `newProductGetCategories$Response()` instead.
+   * To access the full response (for headers, for example), `newCategoryGetCategoriesSelect$Response()` instead.
    *
    * This method doesn't expect any request body.
    */
-  newProductGetCategories(params?: {
+  newCategoryGetCategoriesSelect(params?: {
   },
   context?: HttpContext
 
-): Observable<{
-'category'?: Category;
-}> {
+): Observable<Array<Category>> {
 
-    return this.newProductGetCategories$Response(params,context).pipe(
-      map((r: StrictHttpResponse<{
-'category'?: Category;
-}>) => r.body as {
-'category'?: Category;
-})
+    return this.newCategoryGetCategoriesSelect$Response(params,context).pipe(
+      map((r: StrictHttpResponse<Array<Category>>) => r.body as Array<Category>)
     );
   }
 
@@ -310,9 +290,7 @@ export class CategoryService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<{
-'category'?: Category;
-}>> {
+): Observable<StrictHttpResponse<Category>> {
 
     const rb = new RequestBuilder(this.rootUrl, CategoryService.GetEditCategoryPath, 'get');
     if (params) {
@@ -326,9 +304,7 @@ export class CategoryService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<{
-        'category'?: Category;
-        }>;
+        return r as StrictHttpResponse<Category>;
       })
     );
   }
@@ -352,16 +328,10 @@ export class CategoryService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<{
-'category'?: Category;
-}> {
+): Observable<Category> {
 
     return this.getEditCategory$Response(params,context).pipe(
-      map((r: StrictHttpResponse<{
-'category'?: Category;
-}>) => r.body as {
-'category'?: Category;
-})
+      map((r: StrictHttpResponse<Category>) => r.body as Category)
     );
   }
 
