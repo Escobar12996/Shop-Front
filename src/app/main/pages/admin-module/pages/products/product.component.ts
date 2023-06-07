@@ -4,7 +4,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AllServices } from 'src/app/services/allServices.service';
 import { EditProductComponent } from './edit-product/edit-product.component';
 import { CategoryService, ProductService } from 'api/services';
-import { Product } from 'api/models';
+import { Category, Product } from 'api/models';
+import { environment } from 'src/assets/environments/environment';
 
 @Component({
   selector: 'app-product',
@@ -15,13 +16,14 @@ export class ProductComponent implements OnInit {
   @ViewChild('editProductComponent') editProductComponent:
     | EditProductComponent
     | undefined;
-  categories: any[] = [];
-  products: any[] = [];
+  categories: Category[] = [];
+  products: Product[] = [];
   newProduct: boolean = true;
   productSelected: number = 0;
 
+  public enviromentUrl = environment.apiUrl;
   formFind = new FormGroup({
-    category_id: new FormControl(''),
+    category_id: new FormControl(0),
   });
 
   constructor(
@@ -34,7 +36,7 @@ export class ProductComponent implements OnInit {
     this.formFind.get('category_id')?.valueChanges.subscribe((value) => {
       if (value) {
 
-        this.productService.getProductsForEdit({id: parseInt(value)}).subscribe((response: Product[]) => {
+        this.productService.getProductsForEdit({id: value}).subscribe((response: Product[]) => {
           this.products = response;
         });
       }

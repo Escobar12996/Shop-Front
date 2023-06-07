@@ -28,12 +28,12 @@
             class="w-1/2 border p-3 cursor-pointer bg-slate-50 hover:bg-slate-300"
             (click)="changeMode(false, item.id)"
           >
-            <img
-              style="margin-left: auto; margin-right: auto"
-              class="max-h-48 rounded-md"
-              [src]="'http://192.168.217.128:8000/' + item.images[0].image"
-            />
-            <p class="w-full text-center" [innerText]="item.description"></p>
+          <img *ngIf="item?.images?.[0]?.image"
+          style="margin-left: auto; margin-right: auto"
+          class="max-h-48 rounded-md"
+          [src]="enviromentUrl + item?.images?.[0]?.image"
+      />
+            <p class="w-full text-center" [innerText]="item.name"></p>
           </div>
           <div
           *ngIf="products.length === 0"

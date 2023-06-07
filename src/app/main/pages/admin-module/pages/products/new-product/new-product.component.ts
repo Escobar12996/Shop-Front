@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { CategoryService, ProductService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
@@ -10,25 +11,20 @@ import { AllServices } from 'src/app/services/allServices.service';
 })
 export class NewProductComponent implements OnInit {
   loginForm = new FormGroup({
-    name: new FormControl(null, [Validators.required]),
-    description: new FormControl(null, [Validators.required]),
-    category_id: new FormControl(null),
-    imageControl: new FormControl(null),
+    name: new FormControl('', [Validators.required]),
+    description: new FormControl('', [Validators.required]),
+    category_id: new FormControl(''),
+    imageControl: new FormControl(''),
   });
 
   private categoryFile: any = null;
   public categories: any = [];
 
-  constructor(private alservices: AllServices, private http: HttpClient) {}
+  constructor(private alservices: AllServices, private http: HttpClient, private productService: ProductService,
+    private categoryService: CategoryService) { }
 
   ngOnInit(): void {
-    const url = `http://192.168.217.128:8000/api/administration/newProduct/getCategories`;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
+    this.categoryService.newGetCategories().subscribe((response) => {
       this.categories = response;
     });
   }
@@ -45,6 +41,34 @@ export class NewProductComponent implements OnInit {
     if (this.loginForm.invalid) {
       return;
     }
+
+    let newProduct = {
+      ... this.loginForm.getRawValue(),
+      name:''+ this.loginForm.getRawValue().name,
+      description:''+ this.loginForm.getRawValue().description,
+      category_id: parseInt(''+this.loginForm.getRawValue().category_id),
+      'images[]': [] as File[],
+    }
+
+    if (this.categoryFile.length > 0) {
+      for (var i = 0; i < this.categoryFile.length; i++) {
+        newProduct['images[]'].push(this.categoryFile[i]);
+      }
+    }
+
+
+
+    
+    this.productService.newProduct$FormData({ body: newProduct}).subscribe({
+      next: (response: any) => {
+
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
+    });
+
 
     const url = `http://192.168.217.128:8000/api/administration/newProduct`;
 

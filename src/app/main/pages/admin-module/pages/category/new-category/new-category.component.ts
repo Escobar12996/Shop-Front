@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Category } from 'api/models';
+import { ProductService } from 'api/services';
 import { CategoryService } from 'api/services/category.service';
 import { Observable } from 'rxjs';
 import { AllServices } from 'src/app/services/allServices.service';
@@ -32,8 +33,9 @@ export class NewCategoryComponent implements OnInit {
 
   constructor(
     private alservices: AllServices,
-    private categoryService: CategoryService
-  ) {}
+    private categoryService: CategoryService,
+    private productService: ProductService,
+  ) { }
 
   ngOnInit(): void {
     this.alservices.loadPageAdd();
@@ -44,7 +46,7 @@ export class NewCategoryComponent implements OnInit {
     this.categoryService
       .newCategoryGetCategoriesSelect()
       .subscribe((response: Category[]) => {
-        this.categories = [{ id: undefined, name: 'Vacio' }, ...response];
+        this.categories = [{ id: 0, name: 'Vacio', description: '', url: ''}, ...response];
         this.alservices.loadPageDisable();
       });
   }
