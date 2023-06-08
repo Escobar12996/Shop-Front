@@ -17,7 +17,7 @@ export class NewCategoryComponent implements OnInit {
   categoryForm = new FormGroup({
     name: new FormControl('', [Validators.required]),
     description: new FormControl('', [Validators.required]),
-    category_id: new FormControl('undefined'),
+    category_id: new FormControl(0),
     imageControl: new FormControl(''),
     changeCategoryUrl: new FormControl(false),
   });
@@ -46,7 +46,7 @@ export class NewCategoryComponent implements OnInit {
     this.categoryService
       .newCategoryGetCategoriesSelect()
       .subscribe((response: Category[]) => {
-        this.categories = [{ id: 0, name: 'Vacio', description: '', url: ''}, ...response];
+        this.categories = [{ id: 0, name: 'Vacio', description: '', url: '' }, ...response];
         this.alservices.loadPageDisable();
       });
   }
@@ -73,10 +73,14 @@ export class NewCategoryComponent implements OnInit {
       image: formValue.imageControl ? this.categoryFile : undefined,
       description: formValue.description ?? '',
       category_id:
-        formValue.category_id !== 'undefined'
-          ? parseInt('' + formValue.category_id) ?? ''
+        formValue.category_id !== null && formValue.category_id !== 0
+          ? formValue.category_id
           : undefined,
     };
+
+    if (bodyToSend.category_id === undefined) {
+      delete bodyToSend['category_id'];
+    }
 
     if (this.newCategory) {
       callToSend = this.categoryService.registerCategory$FormData({
@@ -121,7 +125,7 @@ export class NewCategoryComponent implements OnInit {
     this.categorySelect = categoryId;
 
     if (this.newCategory) {
-      this.categoryForm.reset({ category_id: 'undefined' });
+      this.categoryForm.reset({ category_id: 0 });
       this.category = undefined;
       this.alservices.loadPageDisable();
     } else if (!this.newCategory && this.categorySelect) {
@@ -132,8 +136,8 @@ export class NewCategoryComponent implements OnInit {
           this.categoryForm.reset({
             ...response,
             category_id: response?.category_id
-              ? response.category_id.toString()
-              : 'undefined',
+              ? response.category_id
+              : 0,
           });
           this.alservices.loadPageDisable();
         });

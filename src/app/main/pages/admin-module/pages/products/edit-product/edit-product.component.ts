@@ -16,10 +16,10 @@ import { AllServices } from 'src/app/services/allServices.service';
 })
 export class EditProductComponent implements OnInit, OnChanges {
   loginForm = new FormGroup({
-    name: new FormControl(null, [Validators.required]),
-    description: new FormControl(null, [Validators.required]),
-    category_id: new FormControl(null),
-    imageControl: new FormControl(null),
+    name: new FormControl('', [Validators.required]),
+    description: new FormControl('', [Validators.required]),
+    category_id: new FormControl(0),
+    imageControl: new FormControl(''),
   });
 
   @Input() productId: number = 0;
