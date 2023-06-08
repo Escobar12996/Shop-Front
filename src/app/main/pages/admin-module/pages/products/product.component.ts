@@ -35,7 +35,6 @@ export class ProductComponent implements OnInit {
   ngOnInit(): void {
     this.formFind.get('category_id')?.valueChanges.subscribe((value) => {
       if (value) {
-
         this.productService.getProductsForEdit({id: value}).subscribe((response: Product[]) => {
           this.products = response;
         });
@@ -53,5 +52,10 @@ export class ProductComponent implements OnInit {
   changeMode(newProduct: boolean, id: number) {
     this.newProduct = newProduct;
     this.productSelected = id;
+  }
+
+  editProduct(event: number){
+    this.newProduct = false;
+    this.productSelected = event;
   }
 }

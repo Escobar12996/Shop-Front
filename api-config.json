@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/ng-openapi-gen/ng-openapi-gen-schema.json",
-  "input": "http://192.168.214.131:8000/docs/api-docs.json",
+  "input": "http://localhost:8000/docs/api-docs.json",
   "output": "api",
   "ignoreUnusedModels": false
 }

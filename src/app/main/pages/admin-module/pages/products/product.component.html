@@ -45,6 +45,6 @@
       </div>
     </div>
   </div>
-  <app-new-product class="w-4/12" *ngIf="newProduct"></app-new-product>
+  <app-new-product class="w-4/12" *ngIf="newProduct" (editProduct)="editProduct($event)"></app-new-product>
   <app-edit-product class="w-4/12" #editProductComponent *ngIf="!newProduct" [productId]="productSelected"></app-edit-product>
 </div>

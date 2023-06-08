@@ -399,9 +399,7 @@ export class ProductService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<StrictHttpResponse<{
-'product'?: Product;
-}>> {
+): Observable<StrictHttpResponse<Product>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProductService.GetEditProductPath, 'get');
     if (params) {
@@ -415,9 +413,7 @@ export class ProductService extends BaseService {
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<{
-        'product'?: Product;
-        }>;
+        return r as StrictHttpResponse<Product>;
       })
     );
   }
@@ -441,16 +437,10 @@ export class ProductService extends BaseService {
   },
   context?: HttpContext
 
-): Observable<{
-'product'?: Product;
-}> {
+): Observable<Product> {
 
     return this.getEditProduct$Response(params,context).pipe(
-      map((r: StrictHttpResponse<{
-'product'?: Product;
-}>) => r.body as {
-'product'?: Product;
-})
+      map((r: StrictHttpResponse<Product>) => r.body as Product)
     );
   }
 

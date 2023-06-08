@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CategoryService, ProductService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
@@ -17,11 +17,14 @@ export class NewProductComponent implements OnInit {
     imageControl: new FormControl(''),
   });
 
+  @Output() editProduct: EventEmitter<number> = new EventEmitter();
   private categoryFile: any = null;
   public categories: any = [];
 
-  constructor(private alservices: AllServices, private http: HttpClient, private productService: ProductService,
-    private categoryService: CategoryService) { }
+  constructor(private alservices: AllServices,
+    private productService: ProductService,
+    private categoryService: CategoryService
+  ) { }
 
   ngOnInit(): void {
     this.categoryService.newGetCategories().subscribe((response) => {
@@ -44,9 +47,9 @@ export class NewProductComponent implements OnInit {
 
     let newProduct = {
       ... this.loginForm.getRawValue(),
-      name:''+ this.loginForm.getRawValue().name,
-      description:''+ this.loginForm.getRawValue().description,
-      category_id: parseInt(''+this.loginForm.getRawValue().category_id),
+      name: '' + this.loginForm.getRawValue().name,
+      description: '' + this.loginForm.getRawValue().description,
+      category_id: parseInt('' + this.loginForm.getRawValue().category_id),
       'images[]': [] as File[],
     }
 
@@ -56,51 +59,14 @@ export class NewProductComponent implements OnInit {
       }
     }
 
-
-
-    
-    this.productService.newProduct$FormData({ body: newProduct}).subscribe({
-      next: (response: any) => {
-
+    this.productService.newProduct$FormData({ body: newProduct }).subscribe({
+      next: (response) => {
+        this.editProduct.emit(response.productID);
       },
       error: (err) => {
         console.error('There was an error: ', err);
         this.alservices.loadPageDisable();
       },
     });
-
-
-    const url = `http://192.168.217.128:8000/api/administration/newProduct`;
-
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      Authorization:
-        'Bearer' + this.alservices.loginService.getProfile()?.token,
-    });
-
-    let formData: FormData = new FormData();
-    formData.append('name', '' + this.loginForm.controls.name.value);
-    if (this.categoryFile.length > 0) {
-      for (var i = 0; i < this.categoryFile.length; i++) {
-        formData.append('images[]', this.categoryFile[i]);
-      }
-    }
-    if (this.loginForm.controls.category_id.value !== null) {
-      formData.append(
-        'category_id',
-        '' + this.loginForm.controls.category_id.value
-      );
-    }
-
-    formData.append(
-      'description',
-      '' + this.loginForm.controls.description.value
-    );
-
-    this.http
-      .post(url, formData, { headers: headers })
-      .subscribe((response) => {
-        console.log(response);
-      });
   }
 }

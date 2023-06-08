@@ -7,6 +7,8 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Category } from 'api/models';
+import { CategoryService, ProductService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
@@ -15,7 +17,7 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./edit-product.component.scss'],
 })
 export class EditProductComponent implements OnInit, OnChanges {
-  loginForm = new FormGroup({
+  productForm = new FormGroup({
     name: new FormControl('', [Validators.required]),
     description: new FormControl('', [Validators.required]),
     category_id: new FormControl(0),
@@ -24,20 +26,28 @@ export class EditProductComponent implements OnInit, OnChanges {
 
   @Input() productId: number = 0;
   private categoryFile: any = null;
-  public categories: any = [];
+  public categories: Category[] = [];
 
-  constructor(private alservices: AllServices, private http: HttpClient) {}
+  constructor(private alservices: AllServices,
+    private productService: ProductService,
+    private categoryService: CategoryService
+  ) { }
 
   ngOnInit(): void {
-    const url = `http://192.168.217.128:8000/api/administration/newProduct/getCategories`;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      console.log(response);
+    this.categoryService.newGetCategories().subscribe((response) => {
       this.categories = response;
     });
+
+    this.productService.getEditProduct({id : this.productId}).subscribe({
+      next: (response) => {
+        this.productForm.reset(response);
+        console.log(response)
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
+    })
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -52,7 +62,7 @@ export class EditProductComponent implements OnInit, OnChanges {
   }
 
   sendCategory() {
-    this.loginForm.markAllAsTouched();
+  /*  this.loginForm.markAllAsTouched();
     if (this.loginForm.invalid) {
       return;
     }
@@ -88,6 +98,6 @@ export class EditProductComponent implements OnInit, OnChanges {
       .post(url, formData, { headers: headers })
       .subscribe((response) => {
         console.log(response);
-      });
+      });*/
   }
 }
