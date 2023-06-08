@@ -98,7 +98,7 @@ export class ProductService extends BaseService {
   externalProduct$Response(params: {
 
     /**
-     * URL of the Product to edit
+     * URL of the Product to view
      */
     url: string;
   },
@@ -140,7 +140,7 @@ export class ProductService extends BaseService {
   externalProduct(params: {
 
     /**
-     * URL of the Product to edit
+     * URL of the Product to view
      */
     url: string;
   },
@@ -441,6 +441,175 @@ export class ProductService extends BaseService {
 
     return this.getEditProduct$Response(params,context).pipe(
       map((r: StrictHttpResponse<Product>) => r.body as Product)
+    );
+  }
+
+  /**
+   * Path part for operation editProduct
+   */
+  static readonly EditProductPath = '/administration/editProduct/{id}';
+
+  /**
+   * Product Edit.
+   *
+   * Product Edit here
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `editProduct$FormData()` instead.
+   *
+   * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
+   */
+  editProduct$FormData$Response(params: {
+
+    /**
+     * ID of the Product to edit
+     */
+    id: number;
+    body?: {
+'name': string;
+'description': string;
+'category_id': number;
+'images[]': Array<Blob>;
+}
+  },
+  context?: HttpContext
+
+): Observable<StrictHttpResponse<{
+'productID'?: number;
+}>> {
+
+    const rb = new RequestBuilder(this.rootUrl, ProductService.EditProductPath, 'post');
+    if (params) {
+      rb.path('id', params.id, {});
+      rb.body(params.body, 'multipart/form-data');
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'application/json',
+      context: context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<{
+        'productID'?: number;
+        }>;
+      })
+    );
+  }
+
+  /**
+   * Product Edit.
+   *
+   * Product Edit here
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `editProduct$FormData$Response()` instead.
+   *
+   * This method sends `multipart/form-data` and handles request body of type `multipart/form-data`.
+   */
+  editProduct$FormData(params: {
+
+    /**
+     * ID of the Product to edit
+     */
+    id: number;
+    body?: {
+'name': string;
+'description': string;
+'category_id': number;
+'images[]': Array<Blob>;
+}
+  },
+  context?: HttpContext
+
+): Observable<{
+'productID'?: number;
+}> {
+
+    return this.editProduct$FormData$Response(params,context).pipe(
+      map((r: StrictHttpResponse<{
+'productID'?: number;
+}>) => r.body as {
+'productID'?: number;
+})
+    );
+  }
+
+  /**
+   * Product Edit.
+   *
+   * Product Edit here
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `editProduct$Json()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  editProduct$Json$Response(params: {
+
+    /**
+     * ID of the Product to edit
+     */
+    id: number;
+    body?: any
+  },
+  context?: HttpContext
+
+): Observable<StrictHttpResponse<{
+'productID'?: number;
+}>> {
+
+    const rb = new RequestBuilder(this.rootUrl, ProductService.EditProductPath, 'post');
+    if (params) {
+      rb.path('id', params.id, {});
+      rb.body(params.body, 'application/json');
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'application/json',
+      context: context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<{
+        'productID'?: number;
+        }>;
+      })
+    );
+  }
+
+  /**
+   * Product Edit.
+   *
+   * Product Edit here
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `editProduct$Json$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  editProduct$Json(params: {
+
+    /**
+     * ID of the Product to edit
+     */
+    id: number;
+    body?: any
+  },
+  context?: HttpContext
+
+): Observable<{
+'productID'?: number;
+}> {
+
+    return this.editProduct$Json$Response(params,context).pipe(
+      map((r: StrictHttpResponse<{
+'productID'?: number;
+}>) => r.body as {
+'productID'?: number;
+})
     );
   }
 

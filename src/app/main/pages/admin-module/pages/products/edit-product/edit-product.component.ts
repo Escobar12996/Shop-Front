@@ -1,9 +1,11 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import {
   Component,
+  EventEmitter,
   Input,
   OnChanges,
   OnInit,
+  Output,
   SimpleChanges,
 } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
@@ -25,7 +27,7 @@ export class EditProductComponent implements OnInit, OnChanges {
     imageControl: new FormControl(''),
   });
 
-
+  @Output() editProduct: EventEmitter<number> = new EventEmitter();
   @Input() productId: number = 0;
   private productFile: any = null;
 
@@ -47,6 +49,7 @@ export class EditProductComponent implements OnInit, OnChanges {
       next: (response) => {
         this.productForm.reset(response);
         this.product = response;
+        this.product.images = this.product.images.sort((a, b) => a.number - b.number);
       },
       error: (err) => {
         console.error('There was an error: ', err);
@@ -66,43 +69,34 @@ export class EditProductComponent implements OnInit, OnChanges {
     }
   }
 
-  sendCategory() {
-  /*  this.loginForm.markAllAsTouched();
-    if (this.loginForm.invalid) {
+  sendProduct() {
+    this.productForm.markAllAsTouched();
+    if (this.productForm.invalid) {
       return;
     }
 
-    const url = `http://192.168.217.128:8000/api/administration/newProduct`;
+    let newProduct = {
+      ... this.productForm.getRawValue(),
+      name: '' + this.productForm.getRawValue().name,
+      description: '' + this.productForm.getRawValue().description,
+      category_id: parseInt('' + this.productForm.getRawValue().category_id),
+      'images[]': [] as File[],
+    }
 
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      Authorization:
-        'Bearer' + this.alservices.loginService.getProfile()?.token,
-    });
-
-    let formData: FormData = new FormData();
-    formData.append('name', '' + this.loginForm.controls.name.value);
     if (this.productFile.length > 0) {
       for (var i = 0; i < this.productFile.length; i++) {
-        formData.append('images[]', this.productFile[i]);
+        newProduct['images[]'].push(this.productFile[i]);
       }
     }
-    if (this.loginForm.controls.category_id.value !== null) {
-      formData.append(
-        'category_id',
-        '' + this.loginForm.controls.category_id.value
-      );
-    }
 
-    formData.append(
-      'description',
-      '' + this.loginForm.controls.description.value
-    );
-
-    this.http
-      .post(url, formData, { headers: headers })
-      .subscribe((response) => {
-        console.log(response);
-      });*/
+    this.productService.editProduct$FormData({id: this.productId, body: newProduct }).subscribe({
+      next: (response) => {
+        this.editProduct.emit(response.productID);
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
+    });
   }
 }

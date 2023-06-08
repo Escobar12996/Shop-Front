@@ -10,7 +10,7 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./new-product.component.scss'],
 })
 export class NewProductComponent implements OnInit {
-  loginForm = new FormGroup({
+  productForm = new FormGroup({
     name: new FormControl('', [Validators.required]),
     description: new FormControl('', [Validators.required]),
     category_id: new FormControl(''),
@@ -18,7 +18,7 @@ export class NewProductComponent implements OnInit {
   });
 
   @Output() editProduct: EventEmitter<number> = new EventEmitter();
-  private categoryFile: any = null;
+  private productFile: any = null;
   public categories: any = [];
 
   constructor(private alservices: AllServices,
@@ -35,27 +35,27 @@ export class NewProductComponent implements OnInit {
   fileChange(event: any) {
     let fileList: FileList = event.target.files;
     if (fileList.length > 0) {
-      this.categoryFile = fileList;
+      this.productFile = fileList;
     }
   }
 
-  sendCategory() {
-    this.loginForm.markAllAsTouched();
-    if (this.loginForm.invalid) {
+  sendProduct() {
+    this.productForm.markAllAsTouched();
+    if (this.productForm.invalid) {
       return;
     }
 
     let newProduct = {
-      ... this.loginForm.getRawValue(),
-      name: '' + this.loginForm.getRawValue().name,
-      description: '' + this.loginForm.getRawValue().description,
-      category_id: parseInt('' + this.loginForm.getRawValue().category_id),
+      ... this.productForm.getRawValue(),
+      name: '' + this.productForm.getRawValue().name,
+      description: '' + this.productForm.getRawValue().description,
+      category_id: parseInt('' + this.productForm.getRawValue().category_id),
       'images[]': [] as File[],
     }
 
-    if (this.categoryFile.length > 0) {
-      for (var i = 0; i < this.categoryFile.length; i++) {
-        newProduct['images[]'].push(this.categoryFile[i]);
+    if (this.productFile.length > 0) {
+      for (var i = 0; i < this.productFile.length; i++) {
+        newProduct['images[]'].push(this.productFile[i]);
       }
     }
 
