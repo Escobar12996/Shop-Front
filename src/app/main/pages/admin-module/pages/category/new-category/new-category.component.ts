@@ -27,7 +27,7 @@ export class NewCategoryComponent implements OnInit {
   public categories: Category[] = [];
   public newCategory: boolean = true;
   private categorySelect: number | undefined;
-  public category: any;
+  public category: Category | undefined;
 
   @Output() changeEmit: EventEmitter<any> = new EventEmitter();
 

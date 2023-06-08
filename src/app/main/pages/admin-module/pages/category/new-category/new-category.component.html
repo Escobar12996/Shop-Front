@@ -63,11 +63,11 @@
       />
     </div>
 
-    <div *ngIf="category?.image">
-      <button type="button" (click)="deleteImage()">X</button>
+    <div *ngIf="category?.image" class="relative"> 
+      <button type="button" class="border rounded-full bg-red-500 px-2 text-gray-50 absolute ml-2 mt-2" (click)="deleteImage()">X</button>
       <img
         class="img-fluid"
-        [src]="enviromentUrl + category.image"
+        [src]="enviromentUrl + category?.image"
       />
     </div>
 

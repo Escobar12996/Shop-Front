@@ -7,9 +7,10 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Category } from 'api/models';
+import { Category, Product } from 'api/models';
 import { CategoryService, ProductService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
+import { environment } from 'src/assets/environments/environment';
 
 @Component({
   selector: 'app-edit-product',
@@ -24,8 +25,12 @@ export class EditProductComponent implements OnInit, OnChanges {
     imageControl: new FormControl(''),
   });
 
+
   @Input() productId: number = 0;
-  private categoryFile: any = null;
+  private productFile: any = null;
+
+  public enviromentUrl = environment.apiUrl;
+  public product: Product  | undefined;
   public categories: Category[] = [];
 
   constructor(private alservices: AllServices,
@@ -41,7 +46,7 @@ export class EditProductComponent implements OnInit, OnChanges {
     this.productService.getEditProduct({id : this.productId}).subscribe({
       next: (response) => {
         this.productForm.reset(response);
-        console.log(response)
+        this.product = response;
       },
       error: (err) => {
         console.error('There was an error: ', err);
@@ -57,7 +62,7 @@ export class EditProductComponent implements OnInit, OnChanges {
   fileChange(event: any) {
     let fileList: FileList = event.target.files;
     if (fileList.length > 0) {
-      this.categoryFile = fileList;
+      this.productFile = fileList;
     }
   }
 
@@ -77,9 +82,9 @@ export class EditProductComponent implements OnInit, OnChanges {
 
     let formData: FormData = new FormData();
     formData.append('name', '' + this.loginForm.controls.name.value);
-    if (this.categoryFile.length > 0) {
-      for (var i = 0; i < this.categoryFile.length; i++) {
-        formData.append('images[]', this.categoryFile[i]);
+    if (this.productFile.length > 0) {
+      for (var i = 0; i < this.productFile.length; i++) {
+        formData.append('images[]', this.productFile[i]);
       }
     }
     if (this.loginForm.controls.category_id.value !== null) {
