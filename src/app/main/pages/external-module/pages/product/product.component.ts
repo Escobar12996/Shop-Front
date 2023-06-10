@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { ProductService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
@@ -16,8 +17,8 @@ export class ProductComponent implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     private allservices: AllServices,
-    private http: HttpClient
-  ) {}
+    private productsService: ProductService
+  ) { }
 
   ngOnInit(): void {
     this.productUrl = this.activatedRoute.snapshot.params['urlProduct'];
@@ -31,16 +32,17 @@ export class ProductComponent implements OnInit {
 
   loadPage() {
     this.allservices.loadPageAdd();
-    const url = `http://192.168.217.128:8000/api/product/` + this.productUrl;
-    let headers = new HttpHeaders({
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    });
-    this.http.get(url, { headers: headers }).subscribe((response: any) => {
-      this.allservices.loadPageDisable();
-      this.loading = true;
-      this.product = response;
-      console.log(this.product);
+
+    this.productsService.externalProduct({ url: this.productUrl }).subscribe({
+      next: (response) => {
+        this.allservices.loadPageDisable();
+        this.loading = true;
+        this.product = response;
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.allservices.loadPageDisable();
+      },
     });
   }
 }

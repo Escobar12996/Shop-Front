@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { environment } from 'src/assets/environments/environment';
 
 @Component({
   selector: 'app-image-carousel',
@@ -8,29 +9,30 @@ import { Component, Input, OnInit } from '@angular/core';
 export class ImageCarouselComponent implements OnInit {
 
   @Input() images: any[] = [];
-  imageNumber: number = 0;
+  public imageNumber: number = 0;
+  public enviromentUrl = environment.apiUrl
 
-  constructor() {}
+  constructor() { }
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   nextPrevious(next: boolean) {
     let number = this.imageNumber;
     if (next) {
       number++;
-      if (number >= this.images.length){
+      if (number >= this.images.length) {
         number = 0;
       }
     } else {
       number--;
-      if (number < 0){
+      if (number < 0) {
         number = this.images.length - 1;
       }
     }
     this.imageNumber = number;
   }
 
-  resetImageNumber(){
+  resetImageNumber() {
     this.imageNumber = 0;
   }
 }

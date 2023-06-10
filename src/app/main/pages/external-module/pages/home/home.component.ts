@@ -13,7 +13,7 @@ export class HomeComponent implements OnInit {
 
   newProducts: Product[] = [];
 
-  constructor(private alservices: AllServices, private http: HttpClient, private productsService: ProductService) { }
+  constructor(private alservices: AllServices, private productsService: ProductService) { }
 
   ngOnInit(): void {
     this.alservices.loadPageAdd();

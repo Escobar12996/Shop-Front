@@ -17,6 +17,6 @@ export class CardProductComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    this.image = environment.apiUrl + this.product.images[0].image;
+    this.image = environment.apiUrl + this?.product?.images[0]?.image;
   }
 }
