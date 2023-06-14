@@ -17,7 +17,7 @@ export class NewProductComponent implements OnInit {
     imageControl: new FormControl(''),
   });
 
-  @Output() editProduct: EventEmitter<number> = new EventEmitter();
+  @Output() editProduct: EventEmitter<{idProduct: number, idCategory: number}> = new EventEmitter();
   private productFile: any = null;
   public categories: any = [];
 
@@ -27,9 +27,17 @@ export class NewProductComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.categoryService.newGetCategories().subscribe((response) => {
-      this.categories = response;
-    });
+    this.alservices.loadPageAdd();
+    this.categoryService.newGetCategories().subscribe({
+      next: (response) => {
+        this.categories = response;
+        this.alservices.loadPageDisable();
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
+    })
   }
 
   fileChange(event: any) {
@@ -45,6 +53,7 @@ export class NewProductComponent implements OnInit {
       return;
     }
 
+    this.alservices.loadPageAdd();
     let newProduct = {
       ... this.productForm.getRawValue(),
       name: '' + this.productForm.getRawValue().name,
@@ -53,7 +62,7 @@ export class NewProductComponent implements OnInit {
       'images[]': [] as File[],
     }
 
-    if (this.productFile.length > 0) {
+    if (this.productFile?.length > 0) {
       for (var i = 0; i < this.productFile.length; i++) {
         newProduct['images[]'].push(this.productFile[i]);
       }
@@ -61,7 +70,8 @@ export class NewProductComponent implements OnInit {
 
     this.productService.newProduct$FormData({ body: newProduct }).subscribe({
       next: (response) => {
-        this.editProduct.emit(response.productID);
+        this.editProduct.emit({idProduct: parseInt('' + response.productID), idCategory: parseInt('' + this.productForm.getRawValue().category_id)});
+        this.alservices.loadPageDisable();
       },
       error: (err) => {
         console.error('There was an error: ', err);

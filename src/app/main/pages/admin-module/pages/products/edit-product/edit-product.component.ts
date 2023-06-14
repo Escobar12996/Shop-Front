@@ -27,12 +27,12 @@ export class EditProductComponent implements OnInit, OnChanges {
     imageControl: new FormControl(''),
   });
 
-  @Output() editProduct: EventEmitter<number> = new EventEmitter();
+  @Output() editProduct: EventEmitter<{ idProduct: number, idCategory: number }> = new EventEmitter();
   @Input() productId: number = 0;
   private productFile: any = null;
 
   public enviromentUrl = environment.apiUrl;
-  public product: Product  | undefined;
+  public product: Product | undefined;
   public categories: Category[] = [];
 
   constructor(private alservices: AllServices,
@@ -41,25 +41,39 @@ export class EditProductComponent implements OnInit, OnChanges {
   ) { }
 
   ngOnInit(): void {
-    this.categoryService.newGetCategories().subscribe((response) => {
-      this.categories = response;
-    });
-
-    this.productService.getEditProduct({id : this.productId}).subscribe({
+    this.alservices.loadPageAdd();
+    this.categoryService.newGetCategories().subscribe({
       next: (response) => {
-        this.productForm.reset(response);
-        this.product = response;
-        this.product.images = this.product.images.sort((a, b) => a.number - b.number);
+        this.categories = response;
+        this.alservices.loadPageDisable();
       },
       error: (err) => {
         console.error('There was an error: ', err);
         this.alservices.loadPageDisable();
       },
     })
+
+    this.getProduct();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(this.productId)
+    this.getProduct();
+  }
+
+  getProduct(){
+    this.alservices.loadPageAdd();
+    this.productService.getEditProduct({ id: this.productId }).subscribe({
+      next: (response) => {
+        this.productForm.reset(response);
+        this.product = response;
+        this.product.images = this.product.images.sort((a, b) => a.number - b.number);
+        this.alservices.loadPageDisable();
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
+    })
   }
 
   fileChange(event: any) {
@@ -74,7 +88,7 @@ export class EditProductComponent implements OnInit, OnChanges {
     if (this.productForm.invalid) {
       return;
     }
-
+    this.alservices.loadPageAdd();
     let newProduct = {
       ... this.productForm.getRawValue(),
       name: '' + this.productForm.getRawValue().name,
@@ -83,15 +97,16 @@ export class EditProductComponent implements OnInit, OnChanges {
       'images[]': [] as File[],
     }
 
-    if (this.productFile.length > 0) {
+    if (this.productFile?.length > 0) {
       for (var i = 0; i < this.productFile.length; i++) {
         newProduct['images[]'].push(this.productFile[i]);
       }
     }
 
-    this.productService.editProduct$FormData({id: this.productId, body: newProduct }).subscribe({
+    this.productService.editProduct$FormData({ id: this.productId, body: newProduct }).subscribe({
       next: (response) => {
-        this.editProduct.emit(response.productID);
+        this.editProduct.emit({ idProduct: parseInt('' + response.productID), idCategory: parseInt('' + this.productForm.getRawValue().category_id) });
+        this.alservices.loadPageDisable();
       },
       error: (err) => {
         console.error('There was an error: ', err);

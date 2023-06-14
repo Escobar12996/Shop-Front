@@ -17,11 +17,11 @@ export class CategoryComponent implements OnInit {
   constructor(private alservices: AllServices, private http: HttpClient, private categoryService: CategoryService) {}
 
   ngOnInit(): void {
-    this.alservices.loadPageAdd();
     this.loadCategories();
   }
 
   loadCategories() {
+    this.alservices.loadPageAdd();
     this.categoryService.newGetCategories().subscribe((categories: Category[]) => {
       this.categories = categories;
       this.alservices.loadPageDisable();

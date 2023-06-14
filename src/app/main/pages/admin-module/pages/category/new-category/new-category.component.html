@@ -15,17 +15,6 @@
       />
     </div>
 
-    <div class="flex">
-      <input
-        formControlName="changeCategoryUrl"
-        title="changeCategoryUrl"
-        class="p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
-        type="checkbox"
-        name="changeCategoryUrl"
-      />
-      <label class="block mb-2 text-black" for="changeCategoryUrl">Cambiar Url</label>
-    </div>
-
     <div>
       <label class="block mb-2 text-black" for="email">Descriptión</label>
       <input
@@ -63,7 +52,7 @@
       />
     </div>
 
-    <div *ngIf="category?.image" class="relative"> 
+    <div *ngIf="category?.image" class="relative">
       <button type="button" class="border rounded-full bg-red-500 px-2 text-gray-50 absolute ml-2 mt-2" (click)="deleteImage()">X</button>
       <img
         class="img-fluid"

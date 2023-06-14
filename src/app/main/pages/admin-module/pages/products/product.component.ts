@@ -33,19 +33,37 @@ export class ProductComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
+
     this.formFind.get('category_id')?.valueChanges.subscribe((value) => {
+      this.alservices.loadPageAdd();
       if (value) {
-        this.productService.getProductsForEdit({id: value}).subscribe((response: Product[]) => {
-          this.products = response;
+        this.productService.getProductsForEdit({id: value}).subscribe({
+          next: (response) => {
+            this.products = response;
+            this.alservices.loadPageDisable();
+          },
+          error: (err) => {
+            console.error('There was an error: ', err);
+            this.alservices.loadPageDisable();
+          },
         });
       }
     });
 
-    this.categoryService.newGetCategories().subscribe((response) => {
-      this.categories = response;
+    this.alservices.loadPageAdd();
+    this.categoryService.newGetCategories().subscribe({
+      next: (response) => {
+        this.categories = response;
       this.formFind.reset({
         category_id: this.categories[0].id,
       });
+        this.alservices.loadPageDisable();
+      },
+      error: (err) => {
+        console.error('There was an error: ', err);
+        this.alservices.loadPageDisable();
+      },
     });
   }
 
@@ -54,8 +72,12 @@ export class ProductComponent implements OnInit {
     this.productSelected = id;
   }
 
-  editProduct(event: number){
+  editProduct(event: {idProduct: number, idCategory: number}){
     this.newProduct = false;
-    this.productSelected = event;
+    this.productSelected = event.idProduct;
+
+    this.formFind.reset({
+      category_id: event.idCategory,
+    });
   }
 }

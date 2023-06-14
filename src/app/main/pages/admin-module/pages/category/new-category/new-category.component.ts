@@ -19,7 +19,6 @@ export class NewCategoryComponent implements OnInit {
     description: new FormControl('', [Validators.required]),
     category_id: new FormControl(0),
     imageControl: new FormControl(''),
-    changeCategoryUrl: new FormControl(false),
   });
 
   public enviromentUrl = environment.apiUrl;
@@ -69,7 +68,6 @@ export class NewCategoryComponent implements OnInit {
     let callToSend: Observable<any>;
     const bodyToSend = {
       name: formValue.name ?? '',
-      updateUrl: formValue.changeCategoryUrl ? 'true' : 'false',
       image: formValue.imageControl ? this.categoryFile : undefined,
       description: formValue.description ?? '',
       category_id:

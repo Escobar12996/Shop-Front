@@ -364,11 +364,6 @@ export class CategoryService extends BaseService {
 'name': string;
 
 /**
- * Update URL (true or false)
- */
-'updateUrl': string;
-
-/**
  * Image of category (png, jpg)
  */
 'image'?: Blob;
@@ -450,11 +445,6 @@ export class CategoryService extends BaseService {
  * Name of Category
  */
 'name': string;
-
-/**
- * Update URL (true or false)
- */
-'updateUrl': string;
 
 /**
  * Image of category (png, jpg)
