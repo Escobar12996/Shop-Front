@@ -1,0 +1,24 @@
+version: '3'
+name: 'shop'
+services:
+  app:
+    container_name: shop-front
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - .:/app
+    command: >
+      sh -c "npm install && npm ci && ng serve --host 0.0.0.0 --poll=2000 --hmr"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
