@@ -20,7 +20,6 @@ export class CategoryComponent implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     private allservices: AllServices,
-    private http: HttpClient,
     private categoryService: CategoryService
   ) {}
 

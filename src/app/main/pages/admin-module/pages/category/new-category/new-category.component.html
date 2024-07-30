@@ -1,72 +1,74 @@
-<div class="m-auto border-2 bg-gray-50 rounded w-full p-5">
-  <div class="mb-5">
-    <h1 class="text-3xl text-center font-bold" *ngIf="newCategory">Nueva Categoria</h1>
-    <h1 class="text-3xl text-center font-bold" *ngIf="!newCategory">Editar Categoria</h1>
+<app-modal>
+  <div class="m-auto border-2 bg-gray-50 rounded w-full p-5">
+    <div class="mb-5">
+      <h1 class="text-3xl text-center font-bold" *ngIf="newCategory">Nueva Categoria</h1>
+      <h1 class="text-3xl text-center font-bold" *ngIf="!newCategory">Editar Categoria</h1>
+    </div>
+    <form [formGroup]="categoryForm" (ngSubmit)="sendCategory()">
+      <div>
+        <label class="block mb-2 text-black" for="email">Nombre</label>
+        <input
+          formControlName="name"
+          title="name"
+          class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+          type="text"
+          name="name"
+        />
+      </div>
+
+      <div>
+        <label class="block mb-2 text-black" for="email">Descriptión</label>
+        <input
+          formControlName="description"
+          title="description"
+          class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+          type="text"
+          name="description"
+        />
+      </div>
+
+      <div>
+        <label class="block mb-2 text-black" for="email">Categoria</label>
+        <select
+          formControlName="category_id"
+          title="category_id"
+          class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+          name="category_id"
+        >
+          <option [value]="item.id" *ngFor="let item of categories">
+            {{ item.name }}
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block mb-2 text-black" for="email">Imagen</label>
+        <input
+          formControlName="imageControl"
+          (change)="fileChange($event)"
+          title="imageControl"
+          class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
+          type="file"
+          name="imageControl"
+        />
+      </div>
+
+      <div *ngIf="category?.image" class="relative">
+        <button type="button" class="border rounded-full bg-red-500 px-2 text-gray-50 absolute ml-2 mt-2" (click)="deleteImage()">X</button>
+        <img
+          class="img-fluid"
+          [src]="enviromentUrl + category?.image"
+        />
+      </div>
+
+      <div>
+        <button
+          class="w-full mt-4 bg-indigo-400 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded"
+          type="submit"
+        >
+          Enviar
+        </button>
+      </div>
+    </form>
   </div>
-  <form [formGroup]="categoryForm" (ngSubmit)="sendCategory()">
-    <div>
-      <label class="block mb-2 text-black" for="email">Nombre</label>
-      <input
-        formControlName="name"
-        title="name"
-        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
-        type="text"
-        name="name"
-      />
-    </div>
-
-    <div>
-      <label class="block mb-2 text-black" for="email">Descriptión</label>
-      <input
-        formControlName="description"
-        title="description"
-        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
-        type="text"
-        name="description"
-      />
-    </div>
-
-    <div>
-      <label class="block mb-2 text-black" for="email">Categoria</label>
-      <select
-        formControlName="category_id"
-        title="category_id"
-        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
-        name="category_id"
-      >
-        <option [value]="item.id" *ngFor="let item of categories">
-          {{ item.name }}
-        </option>
-      </select>
-    </div>
-
-    <div>
-      <label class="block mb-2 text-black" for="email">Imagen</label>
-      <input
-        formControlName="imageControl"
-        (change)="fileChange($event)"
-        title="imageControl"
-        class="w-full p-2 mb-6 text-black border-b-2 border-indigo-500 outline-none focus:bg-gray-300"
-        type="file"
-        name="imageControl"
-      />
-    </div>
-
-    <div *ngIf="category?.image" class="relative">
-      <button type="button" class="border rounded-full bg-red-500 px-2 text-gray-50 absolute ml-2 mt-2" (click)="deleteImage()">X</button>
-      <img
-        class="img-fluid"
-        [src]="enviromentUrl + category?.image"
-      />
-    </div>
-
-    <div>
-      <button
-        class="w-full mt-4 bg-indigo-400 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded"
-        type="submit"
-      >
-        Enviar
-      </button>
-    </div>
-  </form>
-</div>
+</app-modal>

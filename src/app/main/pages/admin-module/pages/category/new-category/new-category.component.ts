@@ -33,7 +33,6 @@ export class NewCategoryComponent implements OnInit {
   constructor(
     private alservices: AllServices,
     private categoryService: CategoryService,
-    private productService: ProductService,
   ) { }
 
   ngOnInit(): void {

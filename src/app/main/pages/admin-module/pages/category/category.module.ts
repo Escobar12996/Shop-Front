@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CategoryComponent } from './category.component';
 import { NewCategoryComponent } from './new-category/new-category.component';
+import { ComponentsInternalModule } from '../../components/components-Internal.module';
 
 @NgModule({
   declarations: [
@@ -13,7 +14,8 @@ import { NewCategoryComponent } from './new-category/new-category.component';
   imports: [
     RouterModule,
     CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ComponentsInternalModule,
   ],
   providers: [],
 })

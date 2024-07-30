@@ -1,9 +1,8 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AllServices } from 'src/app/services/allServices.service';
-import { NewCategoryComponent } from './new-category/new-category.component';
 import { CategoryService } from 'api/services/category.service';
 import { Category } from 'api/models';
+import { AllEvents } from '../../components/models/allEvents';
 
 @Component({
   selector: 'app-category',
@@ -11,10 +10,13 @@ import { Category } from 'api/models';
   styleUrls: ['./category.component.scss'],
 })
 export class CategoryComponent implements OnInit {
-  public categories: any = [];
-  @ViewChild('appNewCategory') appNewCategory: NewCategoryComponent | undefined;
+  public categories: Category[] = [];
+  public categoryModalBoolean: boolean = false;
 
-  constructor(private alservices: AllServices, private http: HttpClient, private categoryService: CategoryService) {}
+  constructor(
+    private alservices: AllServices,
+    private categoryService: CategoryService
+  ) {}
 
   ngOnInit(): void {
     this.loadCategories();
@@ -22,17 +24,20 @@ export class CategoryComponent implements OnInit {
 
   loadCategories() {
     this.alservices.loadPageAdd();
-    this.categoryService.newGetCategories().subscribe((categories: Category[]) => {
-      this.categories = categories;
-      this.alservices.loadPageDisable();
-    });
+    this.categoryService
+      .newGetCategories()
+      .subscribe((categories: Category[]) => {
+        this.categories = categories;
+        this.alservices.loadPageDisable();
+      });
   }
 
-  categorySelect(newCategory: boolean, id: number | undefined) {
-    this.appNewCategory?.changeMode(newCategory, id);
-  }
-
-  onchangeNewCategory(event: any) {
-    this.loadCategories();
+  eventsController(event: AllEvents) {
+    console.log(event);
+    switch (event.action) {
+      case 'NEW':
+        this.categoryModalBoolean = true;
+        break;
+    }
   }
 }
