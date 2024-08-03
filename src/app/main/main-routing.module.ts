@@ -1,20 +1,19 @@
 import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { MainComponent } from './main.component';
-import { UserGuard } from '../services/guards/user.guard';
 
 const routes: Routes = [
   {
     path: '',
     component: MainComponent,
     children: [
-      {
-        path: '',
-        loadChildren: () =>
-          import('./pages/external-module/external.module').then(
-            (m) => m.ExternalPageModule
-          ),
-      },
+   //   {
+   //     path: '',
+   //     loadChildren: () =>
+    //      import('./pages/external-module/external.module').then(
+   //         (m) => m.ExternalPageModule
+   //       ),
+   //   },
       {
         path: 'administration',
         loadChildren: () =>

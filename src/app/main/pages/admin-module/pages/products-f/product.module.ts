@@ -9,8 +9,8 @@ import { EditProductComponent } from './edit-product/edit-product.component';
 @NgModule({
   declarations: [
     ProductComponent,
-    NewProductComponent,
-    EditProductComponent,
+   // NewProductComponent,
+   // EditProductComponent,
   ],
   imports: [
     RouterModule,

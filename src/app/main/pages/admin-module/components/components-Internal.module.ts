@@ -5,11 +5,13 @@ import { FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { HeaderInternalComponent } from './header-internal/header-Internal.component';
 import { ListItemCategoryComponent } from './listItemCategory/listItemCategory.component';
 import { ModalComponent } from './modal/modal.component';
+import { ListItemProductComponent } from './listItemProduct/listItemProduct.component';
 
 
 const COMPONENTS = [
 HeaderInternalComponent,
 ListItemCategoryComponent,
+ListItemProductComponent,
 ModalComponent
 ]
 

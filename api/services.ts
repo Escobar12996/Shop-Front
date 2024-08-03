@@ -1,3 +1,3 @@
 export { UserService } from './services/user.service';
-export { CategoryService } from './services/category.service';
-export { ProductService } from './services/product.service';
+export { CategoryInternalService } from './services/category-internal.service';
+export { ProductInternalService } from './services/product-internal.service';

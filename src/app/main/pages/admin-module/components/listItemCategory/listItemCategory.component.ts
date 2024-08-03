@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Category } from 'api/models';
 import { AllEvents } from '../models/allEvents';
-import { CategoryService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 export interface EventLoadJson {

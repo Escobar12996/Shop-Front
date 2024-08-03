@@ -13,17 +13,17 @@ import { ComponentsExternalModule } from './components/components-external.modul
 
 @NgModule({
   declarations: [
-    ExternalComponent,
-    HomeComponent,
-    CategoryComponent,
-    ProductComponent
+//    ExternalComponent,
+  //  HomeComponent,
+  //  CategoryComponent,
+ //   ProductComponent
   ],
   imports: [
-    RouterModule,
-    CommonModule,
-    ComponentsExternalModule,
-    ExternalRoutingModule
+  //  RouterModule,
+   // CommonModule,
+ //   ComponentsExternalModule,
+  //  ExternalRoutingModule
   ],
   providers: []
 })
-export class ExternalPageModule { }
+export class ExternalPageModules { }
