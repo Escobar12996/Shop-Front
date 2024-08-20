@@ -8,7 +8,7 @@ import { ProductFormComponent } from './productForm/productForm.component';
 
 @NgModule({
     declarations: [
-      ProductComponent
+      ProductComponent,
       ProductFormComponent
     ],
     providers: [],

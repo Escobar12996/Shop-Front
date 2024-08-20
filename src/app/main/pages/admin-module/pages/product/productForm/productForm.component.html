@@ -109,10 +109,11 @@
       </div>
     </div>
 
-    <div *ngIf="this.product?.image">
+    <div *ngIf="this.product?.images">
       <img
+        *ngFor="let image of this.product?.images"
         class="w-96"
-        [src]="this.allServices.enviromentUrl + this.product?.image"
+        [src]="this.allServices.enviromentUrl + image.image"
       />
     </div>
 

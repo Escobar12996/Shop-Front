@@ -22,10 +22,7 @@ export class ProductFormComponent implements OnInit {
   public loadJsonBoolean: boolean = false;
   public productForm: FormGroup;
 
-  private file64: FileBase64 = {
-    data: '',
-    type: '',
-  };
+  private file64: FileBase64[] = [];
   public categoryList: Category[] = [];
 
   constructor(
@@ -91,21 +88,21 @@ export class ProductFormComponent implements OnInit {
       return;
     }
     this.allServices.loadPageAdd();
-      this.updateProduct();
-      this.registerProduct();
+    this.updateProduct();
+    this.registerProduct();
   }
 
   registerProduct() {
     if (this.product?.id) {
       return;
-          }
+    }
     let form = this.productForm.getRawValue();
     this.productInternalService
       .newProduct({
         body: {
           name: form.name,
           description: form.description,
-          images: [],
+          images: this.file64,
           category_id: form.category_id,
         },
       })
@@ -125,47 +122,56 @@ export class ProductFormComponent implements OnInit {
 
   updateProduct() {
     if (!this.product?.id) {
-return;
+      return;
     }
-      let form = this.productForm.getRawValue();
-      this.productInternalService
-        .editProduct({
-          id: this.product.id,
-          body: {
-            name: form.name,
-            description: form.description,
-            category_id: form.category_id,
-            },
-        })
-        .subscribe({
-          next: (product) => {},
-          error: (error) => {
-            console.error(error);
-            this.allServices.loadPageDisable();
-          },
-          complete: () => {
-            this.clearProduct();
-            this.allServices.loadPageDisable();
-            this.closeModal.emit({ action: 'UPDATE' });
-          },
-        });
-
+    let form = this.productForm.getRawValue();
+    this.productInternalService
+      .editProduct({
+        id: this.product.id,
+        body: {
+          name: form.name,
+          description: form.description,
+          category_id: form.category_id,
+          images: this.file64 ?? undefined,
+        },
+      })
+      .subscribe({
+        next: (product) => {},
+        error: (error) => {
+          console.error(error);
+          this.allServices.loadPageDisable();
+        },
+        complete: () => {
+          this.clearProduct();
+          this.allServices.loadPageDisable();
+          this.closeModal.emit({ action: 'UPDATE' });
+        },
+      });
   }
 
   async convertToBase64(event: any) {
-    const file = event.target.files[0];
+    const files: File[] = Array.from(event.target.files);
+    console.log(files);
+
     try {
-      this.file64 = await this.allServices.filesServices.convertToBase64(file);
+      for (const file of files) {
+        const file64 = await this.allServices.filesServices.convertToBase64(file);
+        if (this.file64.length < 5) {
+          this.file64.push(file64);
+        } else {
+          this.file64.splice(0, 1);
+          this.file64.push(file64);
+        }
+        console.log(this.file64)
+      }
     } catch (error) {
       console.error(error);
     }
   }
 
+
   clearProduct() {
-    this.file64 = {
-      data: '',
-      type: '',
-    };
+    this.file64 = [];
     if (this.product?.id) {
       this.productForm.reset(this.product);
       this.productForm.controls['imageControl'].clearValidators();
