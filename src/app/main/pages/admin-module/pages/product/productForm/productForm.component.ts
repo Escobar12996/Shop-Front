@@ -22,7 +22,7 @@ export class ProductFormComponent implements OnInit {
   public loadJsonBoolean: boolean = false;
   public productForm: FormGroup;
 
-  private file64: FileBase64[] = [];
+  private file64: FileBase64 | undefined;
   public categoryList: Category[] = [];
 
   constructor(
@@ -93,7 +93,7 @@ export class ProductFormComponent implements OnInit {
   }
 
   registerProduct() {
-    if (this.product?.id) {
+    if (this.product?.id && this.file64) {
       return;
     }
     let form = this.productForm.getRawValue();
@@ -102,7 +102,7 @@ export class ProductFormComponent implements OnInit {
         body: {
           name: form.name,
           description: form.description,
-          images: this.file64,
+          image: this.file64 as FileBase64,
           category_id: form.category_id,
         },
       })
@@ -132,7 +132,6 @@ export class ProductFormComponent implements OnInit {
           name: form.name,
           description: form.description,
           category_id: form.category_id,
-          images: this.file64 ?? undefined,
         },
       })
       .subscribe({
@@ -156,13 +155,7 @@ export class ProductFormComponent implements OnInit {
     try {
       for (const file of files) {
         const file64 = await this.allServices.filesServices.convertToBase64(file);
-        if (this.file64.length < 5) {
-          this.file64.push(file64);
-        } else {
-          this.file64.splice(0, 1);
-          this.file64.push(file64);
-        }
-        console.log(this.file64)
+        this.file64 = file64;
       }
     } catch (error) {
       console.error(error);
@@ -171,7 +164,7 @@ export class ProductFormComponent implements OnInit {
 
 
   clearProduct() {
-    this.file64 = [];
+    this.file64 = undefined;
     if (this.product?.id) {
       this.productForm.reset(this.product);
       this.productForm.controls['imageControl'].clearValidators();

@@ -184,7 +184,7 @@ export class ProductInternalService extends BaseService {
 'name': string;
 'description': string;
 'category_id': number;
-'images': Array<{
+'image': {
 
 /**
  * Base64 encoded image data
@@ -195,7 +195,7 @@ export class ProductInternalService extends BaseService {
  * Type of the image, e.g., image/png or image/jpeg
  */
 'type'?: string;
-}>;
+};
 }
   },
   context?: HttpContext
@@ -238,7 +238,7 @@ export class ProductInternalService extends BaseService {
 'name': string;
 'description': string;
 'category_id': number;
-'images': Array<{
+'image': {
 
 /**
  * Base64 encoded image data
@@ -249,7 +249,7 @@ export class ProductInternalService extends BaseService {
  * Type of the image, e.g., image/png or image/jpeg
  */
 'type'?: string;
-}>;
+};
 }
   },
   context?: HttpContext
