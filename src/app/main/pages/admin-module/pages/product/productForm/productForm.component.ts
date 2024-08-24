@@ -93,9 +93,10 @@ export class ProductFormComponent implements OnInit {
   }
 
   registerProduct() {
-    if (this.product?.id && this.file64) {
+    if (this.product?.id || !this.file64) {
       return;
     }
+
     let form = this.productForm.getRawValue();
     this.productInternalService
       .newProduct({
@@ -107,7 +108,7 @@ export class ProductFormComponent implements OnInit {
         },
       })
       .subscribe({
-        next: (product) => {},
+        next: (product) => {this.product = product},
         error: (error) => {
           console.error(error);
           this.allServices.loadPageDisable();
@@ -115,7 +116,6 @@ export class ProductFormComponent implements OnInit {
         complete: () => {
           this.clearProduct();
           this.allServices.loadPageDisable();
-          this.closeModal.emit({ action: 'UPDATE' });
         },
       });
   }
@@ -135,7 +135,7 @@ export class ProductFormComponent implements OnInit {
         },
       })
       .subscribe({
-        next: (product) => {},
+        next: (product) => {this.product = product},
         error: (error) => {
           console.error(error);
           this.allServices.loadPageDisable();
@@ -143,20 +143,54 @@ export class ProductFormComponent implements OnInit {
         complete: () => {
           this.clearProduct();
           this.allServices.loadPageDisable();
-          this.closeModal.emit({ action: 'UPDATE' });
         },
       });
   }
 
-  async convertToBase64(event: any) {
-    const files: File[] = Array.from(event.target.files);
-    console.log(files);
+  file(event: any) {
+    this.fileNoProduct(event);
+    this.fileProduct(event);
+  }
 
+  async fileNoProduct(event: any) {
+    if (this.product?.id){
+      return;
+    }
+    const file = event.target.files[0];
+    try {
+      this.file64 = await this.allServices.filesServices.convertToBase64(file);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  async fileProduct(event: any) {
+    if (!this.product?.id){
+      return;
+    }
+    this.allServices.loadPageAdd();
+    const files: File[] = Array.from(event.target.files);
+    let files64: FileBase64[] = [];
     try {
       for (const file of files) {
-        const file64 = await this.allServices.filesServices.convertToBase64(file);
-        this.file64 = file64;
+        files64.push(await this.allServices.filesServices.convertToBase64(file));
       }
+      this.productInternalService.addImagesToProduct({
+        id: this.product.id,
+        body: {
+          images: files64
+        }
+      }).subscribe({
+        next: (product) => {this.product = product},
+        error: (error) => {
+          console.error(error);
+          this.allServices.loadPageDisable();
+        },
+        complete: () => {
+          this.clearProduct();
+          this.allServices.loadPageDisable();
+        },
+      });
     } catch (error) {
       console.error(error);
     }

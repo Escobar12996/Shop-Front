@@ -201,7 +201,16 @@ export class ProductInternalService extends BaseService {
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProductInternalService.NewProductPath, 'post');
@@ -217,7 +226,16 @@ export class ProductInternalService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'productID'?: number;
+        'id'?: number;
+        'name'?: string;
+        'description'?: string;
+        'category_id'?: number;
+        'url'?: string;
+        'images'?: Array<{
+        'image'?: string;
+        'name'?: string;
+        'number'?: number;
+        }>;
         }>;
       })
     );
@@ -255,14 +273,41 @@ export class ProductInternalService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 }> {
 
     return this.newProduct$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 }>) => r.body as {
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 })
     );
   }
@@ -292,24 +337,21 @@ export class ProductInternalService extends BaseService {
 'name': string;
 'description': string;
 'category_id': number;
-'images'?: Array<{
-
-/**
- * Base64 encoded image data
- */
-'data'?: string;
-
-/**
- * Type of the image, e.g., image/png or image/jpeg
- */
-'type'?: string;
-}>;
 }
   },
   context?: HttpContext
 
 ): Observable<StrictHttpResponse<{
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 }>> {
 
     const rb = new RequestBuilder(this.rootUrl, ProductInternalService.EditProductPath, 'post');
@@ -326,7 +368,16 @@ export class ProductInternalService extends BaseService {
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
         return r as StrictHttpResponse<{
-        'productID'?: number;
+        'id'?: number;
+        'name'?: string;
+        'description'?: string;
+        'category_id'?: number;
+        'url'?: string;
+        'images'?: Array<{
+        'image'?: string;
+        'name'?: string;
+        'number'?: number;
+        }>;
         }>;
       })
     );
@@ -352,7 +403,148 @@ export class ProductInternalService extends BaseService {
 'name': string;
 'description': string;
 'category_id': number;
+}
+  },
+  context?: HttpContext
+
+): Observable<{
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
 'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
+}> {
+
+    return this.editProduct$Response(params,context).pipe(
+      map((r: StrictHttpResponse<{
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
+}>) => r.body as {
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
+})
+    );
+  }
+
+  /**
+   * Path part for operation addImagesToProduct
+   */
+  static readonly AddImagesToProductPath = '/v1/administration/product/{id}/addImages';
+
+  /**
+   * Add Images to Product.
+   *
+   * Add up to 5 images to a product and return the updated product with all images
+   *
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `addImagesToProduct()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  addImagesToProduct$Response(params: {
+
+    /**
+     * ID of the Product to add images to
+     */
+    id: number;
+    body: {
+'images': Array<{
+
+/**
+ * Base64 encoded image data
+ */
+'data'?: string;
+
+/**
+ * Type of the image, e.g., image/png or image/jpeg
+ */
+'type'?: string;
+}>;
+}
+  },
+  context?: HttpContext
+
+): Observable<StrictHttpResponse<{
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
+}>> {
+
+    const rb = new RequestBuilder(this.rootUrl, ProductInternalService.AddImagesToProductPath, 'post');
+    if (params) {
+      rb.path('id', params.id, {});
+      rb.body(params.body, 'application/json');
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'application/json',
+      context: context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<{
+        'id'?: number;
+        'name'?: string;
+        'description'?: string;
+        'category_id'?: number;
+        'url'?: string;
+        'images'?: Array<{
+        'image'?: string;
+        'name'?: string;
+        'number'?: number;
+        }>;
+        }>;
+      })
+    );
+  }
+
+  /**
+   * Add Images to Product.
+   *
+   * Add up to 5 images to a product and return the updated product with all images
+   *
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `addImagesToProduct$Response()` instead.
+   *
+   * This method sends `application/json` and handles request body of type `application/json`.
+   */
+  addImagesToProduct(params: {
+
+    /**
+     * ID of the Product to add images to
+     */
+    id: number;
+    body: {
+'images': Array<{
 
 /**
  * Base64 encoded image data
@@ -369,14 +561,41 @@ export class ProductInternalService extends BaseService {
   context?: HttpContext
 
 ): Observable<{
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 }> {
 
-    return this.editProduct$Response(params,context).pipe(
+    return this.addImagesToProduct$Response(params,context).pipe(
       map((r: StrictHttpResponse<{
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 }>) => r.body as {
-'productID'?: number;
+'id'?: number;
+'name'?: string;
+'description'?: string;
+'category_id'?: number;
+'url'?: string;
+'images'?: Array<{
+'image'?: string;
+'name'?: string;
+'number'?: number;
+}>;
 })
     );
   }

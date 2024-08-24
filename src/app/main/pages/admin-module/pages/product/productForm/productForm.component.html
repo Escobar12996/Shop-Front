@@ -88,7 +88,7 @@
       </div>
     </div>
 
-    <div class="space-y-2 mb-5">
+    <div *ngIf="!this.product" class="space-y-2 mb-5">
       <label
         class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
         for="image"
@@ -101,19 +101,11 @@
         formControlName="imageControl"
         class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background"
         [ngClass]="{ 'border-red-400': hasError('imageControl') }"
-        (change)="convertToBase64($event)"
+        (change)="file($event)"
       />
       <div *ngIf="hasError('imageControl')" class="text-red-500 text-xs">
         Image is required.
       </div>
-    </div>
-
-    <div *ngIf="this.product?.images">
-      <img
-        *ngFor="let image of this.product?.images"
-        class="w-96"
-        [src]="this.allServices.enviromentUrl + image.image"
-      />
     </div>
 
     <div class="flex flex-row">
@@ -133,6 +125,35 @@
         >
           Clear
         </button>
+      </div>
+    </div>
+  </form>
+
+  <form>
+    <div *ngIf="this.product?.images">
+      <img
+        *ngFor="let image of this.product?.images"
+        class="w-96"
+        [src]="this.allServices.enviromentUrl + image.image"
+      />
+    </div>
+    <div *ngIf="this.product" class="space-y-2 mb-5">
+      <label
+        class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        for="image"
+      >
+        Image
+      </label>
+      <input
+        type="file"
+        id="image"
+        multiple
+        class="flex h-10 w-full rounded-md border bg-background px-3 py-2 text-sm ring-offset-background"
+        [ngClass]="{ 'border-red-400': hasError('imageControl') }"
+        (change)="file($event)"
+      />
+      <div *ngIf="hasError('imageControl')" class="text-red-500 text-xs">
+        Image is required.
       </div>
     </div>
   </form>
