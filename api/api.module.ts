@@ -4,6 +4,8 @@ import { NgModule, ModuleWithProviders, SkipSelf, Optional } from '@angular/core
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration, ApiConfigurationParams } from './api-configuration';
 
+import { CategoryExternalService } from './services/category-external.service';
+import { ProductExternalService } from './services/product-external.service';
 import { UserService } from './services/user.service';
 import { CategoryInternalService } from './services/category-internal.service';
 import { ProductInternalService } from './services/product-internal.service';
@@ -16,6 +18,8 @@ import { ProductInternalService } from './services/product-internal.service';
   exports: [],
   declarations: [],
   providers: [
+    CategoryExternalService,
+    ProductExternalService,
     UserService,
     CategoryInternalService,
     ProductInternalService,

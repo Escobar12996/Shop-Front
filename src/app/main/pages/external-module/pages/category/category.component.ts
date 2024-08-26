@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CategoryAndProducts } from 'api/models';
-import { CategoryService } from 'api/services/category.service';
+import { CategoryExternalService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 import { environment } from 'src/assets/environments/environment';
 
@@ -20,7 +20,7 @@ export class CategoryComponent implements OnInit {
   constructor(
     private activatedRoute: ActivatedRoute,
     private allservices: AllServices,
-    private categoryService: CategoryService
+    private categoryExternalService: CategoryExternalService
   ) {}
 
   ngOnInit(): void {
@@ -35,8 +35,8 @@ export class CategoryComponent implements OnInit {
 
   loadPage() {
     this.allservices.loadPageAdd();
-    this.categoryService
-      .externalCategory({ url: this.categoryUrl })
+    this.categoryExternalService
+      .getCategoryByUrl({ url: this.categoryUrl })
       .subscribe((response: CategoryAndProducts) => {
         this.category = response;
         this.allservices.loadPageDisable();

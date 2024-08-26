@@ -1,7 +1,6 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Category } from 'api/models';
-import { CategoryService } from 'api/services';
+import { CategoryExternalService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 export interface CategoryMenu extends Category {
@@ -17,12 +16,12 @@ export interface CategoryMenu extends Category {
 export class HeaderExternalComponent implements OnInit {
 
   categories: CategoryMenu[] = [];
-  constructor(private alservices: AllServices, private categoriesMenu: CategoryService) { }
+  constructor(private alservices: AllServices, private categoryExternalService: CategoryExternalService) { }
 
   ngOnInit(): void {
     this.alservices.loadPageAdd();
 
-    this.categoriesMenu.getCategoriesMenu().subscribe((categories: Category[]) => {
+    this.categoryExternalService.getCategoryMenu().subscribe((categories: Category[]) => {
       this.categories = categories.filter(
         (category: Category) => category.category_id === null
       ).map((category: Category) => {

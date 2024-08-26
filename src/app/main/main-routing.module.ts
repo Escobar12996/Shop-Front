@@ -7,13 +7,13 @@ const routes: Routes = [
     path: '',
     component: MainComponent,
     children: [
-   //   {
-   //     path: '',
-   //     loadChildren: () =>
-    //      import('./pages/external-module/external.module').then(
-   //         (m) => m.ExternalPageModule
-   //       ),
-   //   },
+     {
+       path: '',
+       loadChildren: () =>
+         import('./pages/external-module/external.module').then(
+           (m) => m.ExternalPageModules
+         ),
+     },
       {
         path: 'administration',
         loadChildren: () =>

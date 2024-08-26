@@ -1,7 +1,6 @@
-import { NgModule, LOCALE_ID } from '@angular/core';
-import { CommonModule, registerLocaleData } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
-import localeEs from '@angular/common/locales/es';
 import { ExternalRoutingModule } from './external-routing.module';
 import { RouterModule } from '@angular/router';
 import { ExternalComponent } from './external.component';
@@ -13,16 +12,16 @@ import { ComponentsExternalModule } from './components/components-external.modul
 
 @NgModule({
   declarations: [
-//    ExternalComponent,
-  //  HomeComponent,
-  //  CategoryComponent,
- //   ProductComponent
+   ExternalComponent,
+   HomeComponent,
+   CategoryComponent,
+   ProductComponent
   ],
   imports: [
-  //  RouterModule,
-   // CommonModule,
- //   ComponentsExternalModule,
-  //  ExternalRoutingModule
+   RouterModule,
+   CommonModule,
+   ComponentsExternalModule,
+   ExternalRoutingModule
   ],
   providers: []
 })

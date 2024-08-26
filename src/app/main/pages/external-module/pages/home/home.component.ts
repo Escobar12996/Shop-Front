@@ -1,7 +1,6 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Product } from 'api/models';
-import { ProductService } from 'api/services';
+import { ProductExternalService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
@@ -13,15 +12,21 @@ export class HomeComponent implements OnInit {
 
   newProducts: Product[] = [];
 
-  constructor(private alservices: AllServices, private productsService: ProductService) { }
+  constructor(private allService: AllServices, private productExternalService: ProductExternalService) { }
 
   ngOnInit(): void {
-    this.alservices.loadPageAdd();
+    this.allService.loadPageAdd();
 
-    this.productsService.getNewsProduct().subscribe((products: Product[]) => {
-      this.newProducts = products;
-      this.alservices.loadPageDisable()
-    })
+    this.productExternalService.getNewProducts().subscribe({
+      next: (products: Product[]) => {this.newProducts = products;},
+      error: (error) => {
+        console.error(error);
+         this.allService.loadPageDisable();
+      },
+      complete: () => {
+        this.allService.loadPageDisable()
+      },
+    });
   }
 
 }
