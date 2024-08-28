@@ -2,13 +2,13 @@
   <div class="flex justify-center">
     <img
       class="img-fluid w-1/3 text-center"
-      *ngIf="category?.category?.image"
-      [src]="enviromentUrl + category?.category?.image"
+      *ngIf="category?.image"
+      [src]="enviromentUrl + category?.image"
     />
   </div>
 
-  <h1 class="text-4xl font-bold" [innerText]="category?.category?.name"></h1>
-  <p [innerText]="category?.category?.description"></p>
+  <h1 class="text-4xl font-bold" [innerText]="category?.name"></h1>
+  <p [innerText]="category?.description"></p>
   <hr class="bg-black" />
 </div>
 

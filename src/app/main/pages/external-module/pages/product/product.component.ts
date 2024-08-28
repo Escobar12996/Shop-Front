@@ -1,7 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ProductService } from 'api/services';
+import { Product } from 'api/models';
+import { ProductExternalService } from 'api/services';
 import { AllServices } from 'src/app/services/allServices.service';
 
 @Component({
@@ -10,15 +11,15 @@ import { AllServices } from 'src/app/services/allServices.service';
   styleUrls: ['./product.component.scss'],
 })
 export class ProductComponent implements OnInit {
-  loading: boolean = false;
+  loading: boolean = true;
   productUrl: string = '';
-  product: any = undefined;
+  product: Product | undefined;
 
   constructor(
     private activatedRoute: ActivatedRoute,
     private allservices: AllServices,
-    private productsService: ProductService
-  ) { }
+    private productExternalService: ProductExternalService
+  ) {}
 
   ngOnInit(): void {
     this.productUrl = this.activatedRoute.snapshot.params['urlProduct'];
@@ -32,17 +33,21 @@ export class ProductComponent implements OnInit {
 
   loadPage() {
     this.allservices.loadPageAdd();
-
-    this.productsService.externalProduct({ url: this.productUrl }).subscribe({
-      next: (response) => {
-        this.allservices.loadPageDisable();
-        this.loading = true;
-        this.product = response;
-      },
-      error: (err) => {
-        console.error('There was an error: ', err);
-        this.allservices.loadPageDisable();
-      },
-    });
+    this.loading = true
+    this.productExternalService
+      .getProductByUrl({ url: this.productUrl })
+      .subscribe({
+        next: (product: Product) => {
+          this.product = product;
+        },
+        error: (error) => {
+          console.error(error);
+          this.allservices.loadPageDisable();
+        },
+        complete: () => {
+          this.loading = false;
+          this.allservices.loadPageDisable();
+        },
+      });
   }
 }

@@ -18,16 +18,25 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {}
 
   login() {
-
     this.loginForm.markAllAsTouched();
-    if (this.loginForm.invalid){
+    if (this.loginForm.invalid) {
       return;
     }
 
     this.allServices.loginService
-      .login({email: ""+this.loginForm.controls.email.value, password: ""+this.loginForm.controls.password.value})
-      .subscribe((response) => {
-        this.allServices.router.navigateByUrl('/administration/dashboard')
+      .login({
+        email: '' + this.loginForm.controls.email.value,
+        password: '' + this.loginForm.controls.password.value,
+      })
+      .subscribe({
+        next: () => {},
+        error: (error) => {
+          console.error(error);
+          // this.allService.loadPageDisable();
+        },
+        complete: () => {
+          this.allServices.router.navigateByUrl('/administration/dashboard');
+        },
       });
   }
 }

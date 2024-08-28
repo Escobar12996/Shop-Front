@@ -1,18 +1,38 @@
-<div class="flex justify-center mt-10">
-  <div class="w-4/12 px-10">
-    <div
-      class="w-full border p-1 cursor-pointer bg-green-200 hover:bg-slate-300"
-      (click)="categorySelect(true, undefined)"
-    >
-      <h1 class="w-full text-center"> Crear Nuevo</h1>
-    </div>
-    <div
-      class="w-full border bg-gray-50 p-1 cursor-pointer hover:bg-slate-300"
-      *ngFor="let category of categories"
-      (click)="categorySelect(false, category.id)"
-    >
-      <h1 class="w-full text-center" [innerText]="category.name"></h1>
+<div class="w-full bg-white shadow-sm">
+  <div
+    class="container mx-auto flex items-center justify-between px-4 py-4 md:px-6"
+  >
+    <div class="w-full">
+      <div
+        class="ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        <div class="py-6">
+          <div class="flex justify-between">
+            <h2 class="text-2xl font-bold mb-4">
+              Categories
+            </h2>
+            <button
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground px-4 py-2 h-8"
+              (click)="newCategory()"
+            >
+              New Category
+            </button>
+          </div>
+          <div class="border border-gray-200 rounded-lg">
+            <app-listItemCategory
+              *ngFor="let category of this.categoryList"
+              [category]="category"
+              (editEventEmitter)="eventController($event)"
+            ></app-listItemCategory>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <app-new-category #appNewCategory class="w-4/12" (changeEmit)="onchangeNewCategory($event)" ></app-new-category>
 </div>
+
+<app-categoryForm
+  *ngIf="categoryFormBoolean"
+  (closeModal)="eventController($event)"
+  [category]="this.categorySelect"
+></app-categoryForm>

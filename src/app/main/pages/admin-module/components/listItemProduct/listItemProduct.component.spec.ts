@@ -1,20 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NewCategoryComponent } from './new-category.component';
+import { listItemComponent } from './listItem.component';
 
-
-describe('NewCategoryComponent', () => {
-  let component: NewCategoryComponent;
-  let fixture: ComponentFixture<NewCategoryComponent>;
+describe('listItemComponent', () => {
+  let component: listItemComponent;
+  let fixture: ComponentFixture<listItemComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ NewCategoryComponent ]
+      declarations: [ listItemComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(NewCategoryComponent);
+    fixture = TestBed.createComponent(listItemComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

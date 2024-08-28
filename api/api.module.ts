@@ -4,9 +4,11 @@ import { NgModule, ModuleWithProviders, SkipSelf, Optional } from '@angular/core
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration, ApiConfigurationParams } from './api-configuration';
 
+import { CategoryExternalService } from './services/category-external.service';
+import { ProductExternalService } from './services/product-external.service';
 import { UserService } from './services/user.service';
-import { CategoryService } from './services/category.service';
-import { ProductService } from './services/product.service';
+import { CategoryInternalService } from './services/category-internal.service';
+import { ProductInternalService } from './services/product-internal.service';
 
 /**
  * Module that provides all services and configuration.
@@ -16,9 +18,11 @@ import { ProductService } from './services/product.service';
   exports: [],
   declarations: [],
   providers: [
+    CategoryExternalService,
+    ProductExternalService,
     UserService,
-    CategoryService,
-    ProductService,
+    CategoryInternalService,
+    ProductInternalService,
     ApiConfiguration
   ],
 })

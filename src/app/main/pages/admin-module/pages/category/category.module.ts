@@ -1,20 +1,23 @@
-import { NgModule, LOCALE_ID } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { CategoryComponent } from './category.component';
-import { NewCategoryComponent } from './new-category/new-category.component';
+import { CategoryFormComponent } from './categoryForm/categoryForm.component';
+import { ComponentsInternalModule } from '../../components/components-Internal.module';
 
 @NgModule({
-  declarations: [
-    CategoryComponent,
-    NewCategoryComponent
-  ],
-  imports: [
-    RouterModule,
-    CommonModule,
-    ReactiveFormsModule
-  ],
-  providers: [],
+    declarations: [
+        CategoryComponent,
+        CategoryFormComponent,
+    ],
+    providers: [],
+    imports: [
+        ReactiveFormsModule,
+        RouterModule,
+        FormsModule,
+        ComponentsInternalModule,
+        CommonModule
+    ]
 })
 export class CategoryModule {}

@@ -1,7 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { AllServices } from 'src/app/services/allServices.service';
 import { environment } from 'src/assets/environments/environment';
 
 @Component({

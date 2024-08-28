@@ -1,8 +1,8 @@
-<div class="container m-auto mt-10" *ngIf="loading">
-  <div class="flex justify-center bg-slate-50 pt-5 pb-5"><h2 class="text-3xl font-extrabold" [innerText]="this.product.name"></h2></div>
+<div class="container m-auto mt-10" *ngIf="!loading">
+  <div class="flex justify-center bg-slate-50 pt-5 pb-5"><h2 class="text-3xl font-extrabold" [innerText]="this.product?.name"></h2></div>
   <div class="flex justify-center">
     <div class="w-4/12 p-5">
-      <app-image-carousel [images]="this.product.images"></app-image-carousel>
+      <app-image-carousel [images]="this.product?.images"></app-image-carousel>
     </div>
     <div class="w-6/12 p-5">
 
@@ -10,7 +10,7 @@
       <h4 class="my-4 text-center border-bottom pb-3 text-2xl font-extrabold">
         Descripción
       </h4>
-      <p [innerHTML]="this.product.description"></p>
+      <p [innerHTML]="this.product?.description"></p>
     </div>
   </div>
 </div>

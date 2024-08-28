@@ -1,0 +1,81 @@
+<app-modal [title]="'Edit Category'" (closeModal)="close()">
+  <form [formGroup]="categoryForm" (ngSubmit)="categorySumbit()">
+    <div class="space-y-2 mb-5">
+      <label
+        class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        for="name"
+      >
+        Name
+      </label>
+
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
+        [ngClass]="{ 'border-red-400': this.hasError('name') }"
+      />
+    </div>
+    <div class="space-y-2 mb-5">
+      <label
+        class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        for="description"
+      >
+        Description
+      </label>
+
+      <input
+        id="description"
+        type="text"
+        formControlName="description"
+        class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
+        [ngClass]="{ 'border-red-400': this.hasError('description') }"
+      />
+    </div>
+
+    <div class="space-y-2 mb-5">
+      <label
+        class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        for="image"
+      >
+        Image
+      </label>
+
+      <input
+        type="file"
+        id="image"
+        formControlName="imageControl"
+        multiple
+        class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
+        [ngClass]="{ 'border-red-400': this.hasError('imageControl') }"
+        (change)="convertToBase64($event)"
+      />
+    </div>
+    <div *ngIf="this.category?.image">
+      <img
+        class="w-96"
+        [src]="this.allServices.enviromentUrl + this.category?.image"
+      />
+    </div>
+
+    <div class="flex flex-row">
+      <div class="w-1/2 flex justify-center">
+        <button
+          class="border border-gray-200 bg-gray-300 rounded-lg px-8 py-2 text-gray-950"
+          type="submit"
+        >
+          Send
+        </button>
+      </div>
+      <div class="w-1/2 flex justify-center">
+        <button
+          type="button"
+          class="border border-gray-200 bg-gray-100 rounded-lg px-8 py-2 text-gray-950"
+          (click)="clearCategory()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+  </form>
+</app-modal>

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { ImagesProduct } from 'api/models';
 import { environment } from 'src/assets/environments/environment';
 
 @Component({
@@ -7,16 +8,20 @@ import { environment } from 'src/assets/environments/environment';
   styleUrls: ['./image-carousel.component.scss'],
 })
 export class ImageCarouselComponent implements OnInit {
-
-  @Input() images: any[] = [];
+  @Input() images: ImagesProduct[] | undefined = [];
   public imageNumber: number = 0;
-  public enviromentUrl = environment.apiUrl
+  public enviromentUrl = environment.apiUrl;
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+  }
 
   nextPrevious(next: boolean) {
+    if (!this.images) {
+      return;
+    }
+
     let number = this.imageNumber;
     if (next) {
       number++;
@@ -34,5 +39,9 @@ export class ImageCarouselComponent implements OnInit {
 
   resetImageNumber() {
     this.imageNumber = 0;
+  }
+
+  getImage(image: string){
+    return this.enviromentUrl + image;
   }
 }

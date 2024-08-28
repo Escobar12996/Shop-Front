@@ -2,9 +2,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { AdminComponent } from './admin.component';
 import { LoginComponent } from './pages/login/login.component';
-import { CategoryComponent } from './pages/category/category.component';
-import { ProductComponent } from './pages/products/product.component';
 import { UserGuard } from 'src/app/services/guards/user.guard';
+import { CategoryComponent } from './pages/category/category.component';
+import { ProductComponent } from './pages/product/product.component';
 
 const routes: Routes = [
   {

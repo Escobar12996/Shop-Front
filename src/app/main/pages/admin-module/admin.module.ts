@@ -5,11 +5,10 @@ import { AdminComponent } from './admin.component';
 import { AdminRoutingModule } from './admin-routing.module';
 import { LoginComponent } from './pages/login/login.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ProductComponent } from './pages/products/product.component';
-import { CategoryModule } from './pages/category/category.module';
 import { ComponentsInternalModule } from './components/components-Internal.module';
-import { ProductModule } from './pages/products/product.module';
 import { ComponentsExternalModule } from '../external-module/components/components-external.module';
+import { CategoryModule } from './pages/category/category.module';
+import { ProductModule } from './pages/product/product.module';
 
 @NgModule({
     declarations: [

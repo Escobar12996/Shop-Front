@@ -1,9 +1,8 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { AllServices } from 'src/app/services/allServices.service';
-import { NewCategoryComponent } from './new-category/new-category.component';
-import { CategoryService } from 'api/services/category.service';
+import { Component, OnInit } from '@angular/core';
 import { Category } from 'api/models';
+import { CategoryInternalService } from 'api/services';
+import { AllServices } from 'src/app/services/allServices.service';
+import { AllEvents } from '../../components/models/models';
 
 @Component({
   selector: 'app-category',
@@ -11,28 +10,55 @@ import { Category } from 'api/models';
   styleUrls: ['./category.component.scss'],
 })
 export class CategoryComponent implements OnInit {
-  public categories: any = [];
-  @ViewChild('appNewCategory') appNewCategory: NewCategoryComponent | undefined;
+  public categoryList: Category[] = [];
+  public categorySelect!: Category | undefined;
+  public categoryFormBoolean: boolean = false;
 
-  constructor(private alservices: AllServices, private http: HttpClient, private categoryService: CategoryService) {}
+  constructor(
+    private allServices: AllServices,
+    private categoryInternalService: CategoryInternalService
+  ) {}
 
   ngOnInit(): void {
     this.loadCategories();
   }
 
-  loadCategories() {
-    this.alservices.loadPageAdd();
-    this.categoryService.newGetCategories().subscribe((categories: Category[]) => {
-      this.categories = categories;
-      this.alservices.loadPageDisable();
+  private loadCategories() {
+    this.allServices.loadPageAdd();
+    this.categoryInternalService.getAllCategoriesMin().subscribe({
+      next: (categories) => {
+        this.categoryList = categories;
+      },
+      error: (error) => {
+        console.error(error);
+        this.allServices.loadPageDisable();
+      },
+      complete: () => {
+        this.allServices.loadPageDisable();
+      },
     });
   }
 
-  categorySelect(newCategory: boolean, id: number | undefined) {
-    this.appNewCategory?.changeMode(newCategory, id);
+  eventController(event: AllEvents) {
+    switch (event.action) {
+      case 'UPDATE':
+        this.loadCategories();
+        this.categoryFormBoolean = false;
+        this.categorySelect = undefined;
+        break;
+      case 'CLOSE':
+        this.categoryFormBoolean = false;
+        this.categorySelect = undefined;
+        break;
+      case 'CLICK':
+        if (!event.category) return;
+        this.categorySelect = event.category;
+        this.categoryFormBoolean = true;
+        break;
+    }
   }
 
-  onchangeNewCategory(event: any) {
-    this.loadCategories();
+  newCategory() {
+    this.categoryFormBoolean = true;
   }
 }
